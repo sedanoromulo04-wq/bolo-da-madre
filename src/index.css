@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-background: #FFFBF5;
+  --color-foreground: #1C1917;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1C1917;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #1C1917;
+  --color-primary: #92400E;
+  --color-primary-foreground: #FFFBEB;
+  --color-secondary: #FEF3C7;
+  --color-secondary-foreground: #78350F;
+  --color-muted: #F5F0EB;
+  --color-muted-foreground: #78716C;
+  --color-accent: #FDE68A;
+  --color-accent-foreground: #78350F;
+  --color-destructive: #DC2626;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #E7E0D8;
+  --color-input: #E7E0D8;
+  --color-ring: #92400E;
+  --color-sidebar-bg: #FFFBF5;
+  --color-sidebar-foreground: #44403C;
+  --color-sidebar-active: #92400E;
+  --color-sidebar-active-foreground: #FFFBEB;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-info: #3B82F6;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+.dark {
+  --color-background: #1C1917;
+  --color-foreground: #FAFAF9;
+  --color-card: #292524;
+  --color-card-foreground: #FAFAF9;
+  --color-popover: #292524;
+  --color-popover-foreground: #FAFAF9;
+  --color-primary: #FDE68A;
+  --color-primary-foreground: #78350F;
+  --color-secondary: #44403C;
+  --color-secondary-foreground: #FAFAF9;
+  --color-muted: #292524;
+  --color-muted-foreground: #A8A29E;
+  --color-accent: #78350F;
+  --color-accent-foreground: #FDE68A;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #44403C;
+  --color-input: #44403C;
+  --color-ring: #FDE68A;
+  --color-sidebar-bg: #1C1917;
+  --color-sidebar-foreground: #D6D3D1;
+  --color-sidebar-active: #FDE68A;
+  --color-sidebar-active-foreground: #78350F;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-foreground);
+  border-radius: 999px;
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.6;
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions globally */
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 150ms ease;
+}
+
+/* Mobile touch optimization */
+@media (max-width: 640px) {
+
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Card hover effects */
+.hover\:shadow-md:hover {
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Glass effect utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass {
+  background: rgba(41, 37, 36, 0.7);
+}

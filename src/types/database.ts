@@ -1,0 +1,290 @@
+export type Database = {
+  public: {
+    Tables: {
+      categorias: {
+        Row: Categoria
+        Insert: Omit<Categoria, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Categoria, 'id'>>
+      }
+      ingredientes: {
+        Row: Ingrediente
+        Insert: Omit<Ingrediente, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Ingrediente, 'id'>>
+      }
+      produtos: {
+        Row: Produto
+        Insert: Omit<Produto, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Produto, 'id'>>
+      }
+      receitas: {
+        Row: Receita
+        Insert: Omit<Receita, 'id'>
+        Update: Partial<Omit<Receita, 'id'>>
+      }
+      fornecedores: {
+        Row: Fornecedor
+        Insert: Omit<Fornecedor, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Fornecedor, 'id'>>
+      }
+      clientes: {
+        Row: Cliente
+        Insert: Omit<Cliente, 'id' | 'created_at' | 'updated_at' | 'total_compras' | 'quantidade_pedidos' | 'ultima_compra'>
+        Update: Partial<Omit<Cliente, 'id'>>
+      }
+      funcionarios: {
+        Row: Funcionario
+        Insert: Omit<Funcionario, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Funcionario, 'id'>>
+      }
+      vendas: {
+        Row: Venda
+        Insert: Omit<Venda, 'id' | 'numero_venda' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<Venda, 'id' | 'numero_venda'>>
+      }
+      itens_venda: {
+        Row: ItemVenda
+        Insert: Omit<ItemVenda, 'id'>
+        Update: Partial<Omit<ItemVenda, 'id'>>
+      }
+      movimentacoes_estoque: {
+        Row: MovimentacaoEstoque
+        Insert: Omit<MovimentacaoEstoque, 'id' | 'created_at'>
+        Update: Partial<Omit<MovimentacaoEstoque, 'id'>>
+      }
+      compras: {
+        Row: Compra
+        Insert: Omit<Compra, 'id' | 'created_at'>
+        Update: Partial<Omit<Compra, 'id'>>
+      }
+      itens_compra: {
+        Row: ItemCompra
+        Insert: Omit<ItemCompra, 'id'>
+        Update: Partial<Omit<ItemCompra, 'id'>>
+      }
+      lancamentos_financeiros: {
+        Row: LancamentoFinanceiro
+        Insert: Omit<LancamentoFinanceiro, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<LancamentoFinanceiro, 'id'>>
+      }
+      ai_conversas: {
+        Row: AiConversa
+        Insert: Omit<AiConversa, 'id' | 'created_at' | 'updated_at'>
+        Update: Partial<Omit<AiConversa, 'id'>>
+      }
+      ai_mensagens: {
+        Row: AiMensagem
+        Insert: Omit<AiMensagem, 'id' | 'created_at'>
+        Update: Partial<Omit<AiMensagem, 'id'>>
+      }
+    }
+    Enums: {
+      canal_venda: 'ifood' | 'site' | 'loja_fisica' | 'mercado_livre'
+      status_venda: 'pendente' | 'confirmada' | 'em_producao' | 'pronta' | 'entregue' | 'cancelada'
+      tipo_movimento_estoque: 'entrada' | 'saida' | 'ajuste' | 'producao'
+      tipo_financeiro: 'receita' | 'despesa'
+      categoria_financeira: 'venda' | 'ingrediente' | 'embalagem' | 'aluguel' | 'energia' | 'agua' | 'gas' | 'funcionario' | 'marketing' | 'equipamento' | 'ifood_taxa' | 'mercado_livre_taxa' | 'imposto' | 'outro'
+      unidade_medida: 'kg' | 'g' | 'l' | 'ml' | 'un'
+      papel_usuario: 'admin' | 'caixa' | 'cozinheira'
+      forma_pagamento: 'dinheiro' | 'pix' | 'credito' | 'debito' | 'ifood' | 'mercado_livre'
+    }
+  }
+}
+
+export interface Categoria {
+  id: string
+  nome: string
+  descricao: string | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Ingrediente {
+  id: string
+  nome: string
+  unidade: 'kg' | 'g' | 'l' | 'ml' | 'un'
+  custo_unitario: number
+  estoque_atual: number
+  estoque_minimo: number
+  fornecedor_id: string | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Produto {
+  id: string
+  nome: string
+  descricao: string | null
+  categoria_id: string | null
+  preco: number
+  custo_estimado: number
+  margem_lucro: number
+  tamanho: string | null
+  peso_kg: number | null
+  foto_url: string | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Receita {
+  id: string
+  produto_id: string
+  ingrediente_id: string
+  quantidade: number
+  unidade: 'kg' | 'g' | 'l' | 'ml' | 'un'
+}
+
+export interface Fornecedor {
+  id: string
+  nome: string
+  telefone: string | null
+  email: string | null
+  endereco: string | null
+  cnpj: string | null
+  observacoes: string | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Cliente {
+  id: string
+  nome: string
+  telefone: string | null
+  email: string | null
+  endereco: string | null
+  data_nascimento: string | null
+  observacoes: string | null
+  total_compras: number
+  quantidade_pedidos: number
+  ultima_compra: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface Funcionario {
+  id: string
+  user_id: string | null
+  nome: string
+  email: string
+  telefone: string | null
+  papel: 'admin' | 'caixa' | 'cozinheira'
+  salario: number | null
+  ativo: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface Venda {
+  id: string
+  numero_venda: number
+  cliente_id: string | null
+  funcionario_id: string | null
+  canal: 'ifood' | 'site' | 'loja_fisica' | 'mercado_livre'
+  status: 'pendente' | 'confirmada' | 'em_producao' | 'pronta' | 'entregue' | 'cancelada'
+  subtotal: number
+  desconto: number
+  taxa_entrega: number
+  taxa_plataforma: number
+  total: number
+  forma_pagamento: 'dinheiro' | 'pix' | 'credito' | 'debito' | 'ifood' | 'mercado_livre' | null
+  observacoes: string | null
+  data_venda: string
+  data_entrega: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface ItemVenda {
+  id: string
+  venda_id: string
+  produto_id: string
+  quantidade: number
+  preco_unitario: number
+  custo_unitario: number
+  subtotal: number
+}
+
+export interface MovimentacaoEstoque {
+  id: string
+  ingrediente_id: string
+  tipo: 'entrada' | 'saida' | 'ajuste' | 'producao'
+  quantidade: number
+  custo_total: number | null
+  referencia_id: string | null
+  observacao: string | null
+  funcionario_id: string | null
+  created_at: string
+}
+
+export interface Compra {
+  id: string
+  fornecedor_id: string
+  numero_nota: string | null
+  total: number
+  data_compra: string
+  observacoes: string | null
+  created_at: string
+}
+
+export interface ItemCompra {
+  id: string
+  compra_id: string
+  ingrediente_id: string
+  quantidade: number
+  preco_unitario: number
+  subtotal: number
+}
+
+export interface LancamentoFinanceiro {
+  id: string
+  tipo: 'receita' | 'despesa'
+  categoria: string
+  descricao: string
+  valor: number
+  data_lancamento: string
+  data_pagamento: string | null
+  pago: boolean
+  referencia_id: string | null
+  observacoes: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AiConversa {
+  id: string
+  funcionario_id: string | null
+  titulo: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AiMensagem {
+  id: string
+  conversa_id: string
+  role: 'user' | 'assistant'
+  content: string
+  metadata: Record<string, unknown> | null
+  created_at: string
+}
+
+// Joined types
+export interface ProdutoComCategoria extends Produto {
+  categorias: { nome: string } | null
+}
+
+export interface VendaCompleta extends Venda {
+  itens_venda: (ItemVenda & { produtos: Produto })[]
+  clientes: Cliente | null
+}
+
+export interface ReceitaComIngrediente extends Receita {
+  ingredientes: Ingrediente
+}
+
+export interface CompraComFornecedor extends Compra {
+  fornecedores: Fornecedor
+  itens_compra: (ItemCompra & { ingredientes: Ingrediente })[]
+}
