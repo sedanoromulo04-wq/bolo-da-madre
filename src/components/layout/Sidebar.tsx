@@ -1,72 +1,33 @@
 import { NavLink } from 'react-router-dom'
 import {
-  LayoutDashboard, ShoppingCart, Package, ChefHat, Warehouse,
-  DollarSign, Users, Truck, UserCog, FileText, Bot, Settings,
-  Sun, Moon, CakeSlice, LogOut, Menu, X
+  LayoutDashboard, ShoppingCart, Warehouse,
+  DollarSign, Users, Truck, UserCog, Settings,
+  Sun, Moon, CakeSlice, LogOut, Menu, X, Tag, FlaskConical,
+  BarChart3
 } from 'lucide-react'
 import { useAuth, usePermissions } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
 import { useState } from 'react'
 
-const navGroups = [
-  {
-    label: 'Painel',
-    items: [
-      { to: '/', icon: LayoutDashboard, label: 'Dashboard', permission: 'canViewDashboard' as const },
-    ],
-  },
-  {
-    label: 'Vendas',
-    items: [
-      { to: '/vendas', icon: ShoppingCart, label: 'Vendas', permission: 'canManageSales' as const },
-      { to: '/pdv', icon: ShoppingCart, label: 'PDV', permission: 'canUsePdv' as const },
-      { to: '/clientes', icon: Users, label: 'Clientes', permission: 'canManageSales' as const },
-    ],
-  },
-  {
-    label: 'Produtos',
-    items: [
-      { to: '/produtos', icon: CakeSlice, label: 'Produtos', permission: 'canViewDashboard' as const },
-      { to: '/categorias', icon: Package, label: 'Categorias', permission: 'canManageProducts' as const },
-      { to: '/receitas', icon: ChefHat, label: 'Receitas', permission: 'canViewDashboard' as const },
-      { to: '/ingredientes', icon: Package, label: 'Ingredientes', permission: 'canManageStock' as const },
-    ],
-  },
-  {
-    label: 'Estoque',
-    items: [
-      { to: '/estoque', icon: Warehouse, label: 'Estoque', permission: 'canManageStock' as const },
-      { to: '/fornecedores', icon: Truck, label: 'Fornecedores', permission: 'canManageStock' as const },
-    ],
-  },
-  {
-    label: 'Financeiro',
-    items: [
-      { to: '/financeiro', icon: DollarSign, label: 'Financeiro', permission: 'canManageFinance' as const },
-      { to: '/dre', icon: FileText, label: 'DRE', permission: 'canManageFinance' as const },
-      { to: '/fluxo-caixa', icon: DollarSign, label: 'Fluxo de Caixa', permission: 'canManageFinance' as const },
-    ],
-  },
-  {
-    label: 'Inteligencia',
-    items: [
-      { to: '/ia', icon: Bot, label: 'Assistente IA', permission: 'canUseAiChat' as const },
-      { to: '/relatorios', icon: FileText, label: 'Relatorios', permission: 'canViewReports' as const },
-    ],
-  },
-  {
-    label: 'Gestao',
-    items: [
-      { to: '/funcionarios', icon: UserCog, label: 'Funcionarios', permission: 'canManageEmployees' as const },
-      { to: '/configuracoes', icon: Settings, label: 'Configuracoes', permission: 'canManageFinance' as const },
-    ],
-  },
+const navItems = [
+  { to: '/', icon: LayoutDashboard, label: 'Dashboard', permission: 'canViewDashboard' as const },
+  { to: '/produtos', icon: CakeSlice, label: 'Produtos', permission: 'canViewDashboard' as const },
+  { to: '/vendas', icon: ShoppingCart, label: 'Vendas', permission: 'canManageSales' as const },
+  { to: '/clientes', icon: Users, label: 'Clientes', permission: 'canManageSales' as const },
+  { to: '/estoque', icon: Warehouse, label: 'Estoque', permission: 'canManageStock' as const },
+  { to: '/ingredientes', icon: FlaskConical, label: 'Ingredientes', permission: 'canManageStock' as const },
+  { to: '/categorias', icon: Tag, label: 'Categorias', permission: 'canManageProducts' as const },
+  { to: '/fornecedores', icon: Truck, label: 'Fornecedores', permission: 'canManageStock' as const },
+  { to: '/funcionarios', icon: UserCog, label: 'Funcionários', permission: 'canManageEmployees' as const },
+  { to: '/financeiro', icon: DollarSign, label: 'Financeiro', permission: 'canManageFinance' as const },
+  { to: '/relatorios', icon: BarChart3, label: 'Relatórios', permission: 'canViewReports' as const },
+  { to: '/configuracoes', icon: Settings, label: 'Configurações', permission: 'canManageFinance' as const },
 ]
 
 export function Sidebar() {
   const { funcionario, signOut } = useAuth()
   const permissions = usePermissions()
-  const [collapsed, setCollapsed] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
 
   function toggleDarkMode() {
@@ -74,104 +35,151 @@ export function Sidebar() {
     document.documentElement.classList.toggle('dark')
   }
 
+  const visibleItems = navItems.filter((item) => permissions[item.permission])
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col" style={{ background: 'var(--color-sidebar-bg)' }}>
+      {/* Logo */}
+      <div className="flex items-center gap-3 px-5 py-5 border-b" style={{ borderColor: 'var(--color-sidebar-border)' }}>
+        <div
+          className="flex h-10 w-10 items-center justify-center rounded-xl shadow-lg"
+          style={{ background: 'linear-gradient(135deg, #B45309, #D97706)' }}
+        >
+          <CakeSlice className="h-5 w-5 text-white" />
+        </div>
+        <div>
+          <h1 className="text-sm font-bold leading-tight" style={{ color: '#FEF3C7' }}>
+            Bolo da Madre
+          </h1>
+          <p className="text-[11px]" style={{ color: 'var(--color-sidebar-section)' }}>
+            Gestão de Padaria
+          </p>
+        </div>
+      </div>
+
+      {/* Nav — flat list like Stitch */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
+        {visibleItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            onClick={() => setMobileOpen(false)}
+            className={({ isActive }) =>
+              cn(
+                'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-all duration-150',
+                isActive
+                  ? 'text-amber-50 shadow-sm'
+                  : 'hover:text-white'
+              )
+            }
+            style={({ isActive }) => ({
+              background: isActive
+                ? 'linear-gradient(135deg, rgba(180,83,9,0.9), rgba(217,119,6,0.7))'
+                : 'transparent',
+              color: isActive ? '#FEF9C3' : 'var(--color-sidebar-foreground)',
+            })}
+            end={item.to === '/'}
+          >
+            {({ isActive }) => (
+              <>
+                <item.icon
+                  size={18}
+                  className={cn(
+                    'shrink-0 transition-colors',
+                    isActive ? 'text-amber-200' : 'text-amber-700/60 group-hover:text-amber-400'
+                  )}
+                />
+                <span className="flex-1">{item.label}</span>
+              </>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="border-t px-3 pb-4 pt-3" style={{ borderColor: 'var(--color-sidebar-border)' }}>
+        {/* User info */}
+        <div className="mb-3 flex items-center gap-3 rounded-lg px-3 py-2.5"
+          style={{ background: 'rgba(255,255,255,0.05)' }}
+        >
+          <div
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+            style={{ background: 'linear-gradient(135deg, #B45309, #D97706)', color: '#FEF9C3' }}
+          >
+            {funcionario?.nome?.charAt(0)?.toUpperCase() || 'U'}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium truncate" style={{ color: '#F5DEB3' }}>
+              {funcionario?.nome || 'Usuário'}
+            </p>
+            <p className="text-xs capitalize" style={{ color: 'var(--color-sidebar-section)' }}>
+              {funcionario?.papel === 'admin' ? 'Gerente de Loja' : funcionario?.papel === 'caixa' ? 'Caixa' : 'Cozinheiro(a)'}
+            </p>
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex gap-1.5">
+          <button
+            onClick={toggleDarkMode}
+            title={darkMode ? 'Modo claro' : 'Modo escuro'}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs transition-all"
+            style={{ color: 'var(--color-sidebar-foreground)', background: 'rgba(255,255,255,0.04)' }}
+            onMouseEnter={(e) => Object.assign(e.currentTarget.style, { background: 'rgba(255,255,255,0.10)' })}
+            onMouseLeave={(e) => Object.assign(e.currentTarget.style, { background: 'rgba(255,255,255,0.04)' })}
+          >
+            {darkMode ? <Sun size={14} /> : <Moon size={14} />}
+            {darkMode ? 'Claro' : 'Escuro'}
+          </button>
+          <button
+            onClick={() => signOut()}
+            title="Sair"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs transition-all"
+            style={{ color: '#FCA5A5', background: 'rgba(239,68,68,0.05)' }}
+            onMouseEnter={(e) => Object.assign(e.currentTarget.style, { background: 'rgba(239,68,68,0.15)', color: '#FCA5A5' })}
+            onMouseLeave={(e) => Object.assign(e.currentTarget.style, { background: 'rgba(239,68,68,0.05)', color: '#FCA5A5' })}
+          >
+            <LogOut size={14} />
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+
   return (
     <>
-      {/* Mobile toggle */}
+      {/* Mobile hamburger */}
       <button
-        onClick={() => setCollapsed(!collapsed)}
-        className="fixed top-4 left-4 z-50 rounded-lg bg-card p-2 shadow-md lg:hidden"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="fixed left-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-xl bg-card shadow-md border lg:hidden"
       >
-        {collapsed ? <X size={20} /> : <Menu size={20} />}
+        {mobileOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
-      {/* Overlay mobile */}
-      {collapsed && (
+      {/* Mobile overlay */}
+      {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
-          onClick={() => setCollapsed(false)}
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
+          onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex fixed left-0 top-0 z-40 h-screen w-60 flex-col border-r"
+        style={{ borderColor: 'var(--color-sidebar-border)' }}>
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r bg-sidebar-bg transition-transform lg:translate-x-0',
-          collapsed ? 'translate-x-0' : '-translate-x-full'
+          'lg:hidden fixed left-0 top-0 z-40 h-screen w-64 flex-col border-r transition-transform duration-300',
+          mobileOpen ? 'flex translate-x-0' : 'flex -translate-x-full'
         )}
+        style={{ borderColor: 'var(--color-sidebar-border)' }}
       >
-        {/* Logo */}
-        <div className="flex items-center gap-3 border-b px-6 py-5">
-          <CakeSlice className="h-8 w-8 text-primary" />
-          <div>
-            <h1 className="text-lg font-bold text-foreground">Bolo da Madre</h1>
-            <p className="text-xs text-muted-foreground">Sistema de Gestao</p>
-          </div>
-        </div>
-
-        {/* Nav */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4">
-          {navGroups.map((group) => {
-            const visibleItems = group.items.filter((item) => permissions[item.permission])
-            if (visibleItems.length === 0) return null
-
-            return (
-              <div key={group.label} className="mb-4">
-                <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {group.label}
-                </p>
-                {visibleItems.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setCollapsed(false)}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-                        isActive
-                          ? 'bg-sidebar-active text-sidebar-active-foreground font-medium'
-                          : 'text-sidebar-foreground hover:bg-muted'
-                      )
-                    }
-                    end={item.to === '/'}
-                  >
-                    <item.icon size={18} />
-                    {item.label}
-                  </NavLink>
-                ))}
-              </div>
-            )
-          })}
-        </nav>
-
-        {/* Footer */}
-        <div className="border-t px-3 py-4">
-          <div className="mb-3 flex items-center gap-3 px-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">
-              {funcionario?.nome?.charAt(0)?.toUpperCase() || 'U'}
-            </div>
-            <div className="flex-1 truncate">
-              <p className="text-sm font-medium truncate">{funcionario?.nome || 'Usuario'}</p>
-              <p className="text-xs text-muted-foreground capitalize">{funcionario?.papel || 'admin'}</p>
-            </div>
-          </div>
-
-          <div className="flex gap-2">
-            <button
-              onClick={toggleDarkMode}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted transition-colors"
-            >
-              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-              {darkMode ? 'Claro' : 'Escuro'}
-            </button>
-            <button
-              onClick={signOut}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors"
-            >
-              <LogOut size={16} />
-              Sair
-            </button>
-          </div>
-        </div>
+        {sidebarContent}
       </aside>
     </>
   )

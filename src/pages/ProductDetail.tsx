@@ -8,14 +8,14 @@ import { useIngredients } from '@/hooks/useIngredients'
 import { ImageUpload } from '@/components/shared/ImageUpload'
 import { LoadingState } from '@/components/shared/LoadingState'
 import { formatCurrency } from '@/lib/formatters'
-import { UNIDADES_MEDIDA } from '@/lib/constants'
+import { UNIDADES_MEDIDA, type UnidadeMedida } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { toast } from 'sonner'
-import type { Categoria, ReceitaComIngrediente } from '@/types'
+import type { Categoria } from '@/types'
 
 // ---------------------------------------------------------------------------
 // Mock Data
@@ -370,7 +370,7 @@ export default function ProductDetail() {
                           onChange={(e) => {
                             setSelectedIngredient(e.target.value)
                             const ing = ingredients.find(i => i.id === e.target.value)
-                            if (ing) setUnit(ing.unidade_medida)
+                            if (ing) setUnit(ing.unidade)
                           }}
                           className="mt-1 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                           required
@@ -378,7 +378,7 @@ export default function ProductDetail() {
                           <option value="">Selecione...</option>
                           {ingredients.map((ing) => (
                             <option key={ing.id} value={ing.id}>
-                              {ing.nome} ({formatCurrency(ing.custo_unitario)}/{ing.unidade_medida})
+                              {ing.nome} ({formatCurrency(ing.custo_unitario)}/{ing.unidade})
                             </option>
                           ))}
                         </select>
@@ -399,7 +399,7 @@ export default function ProductDetail() {
                           <Label htmlFor="unit">Unidade</Label>
                           <Input
                             id="unit"
-                            value={UNIDADES_MEDIDA[unit] || unit}
+                            value={UNIDADES_MEDIDA[unit as UnidadeMedida] || unit}
                             disabled
                             className="bg-muted"
                           />
@@ -429,7 +429,7 @@ export default function ProductDetail() {
                     <tr key={item.id} className="border-b transition-colors hover:bg-muted/50">
                       <td className="px-4 py-3 font-medium text-foreground">{item.ingredientes.nome}</td>
                       <td className="px-4 py-3 text-muted-foreground">{item.quantidade}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{UNIDADES_MEDIDA[item.unidade]}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{UNIDADES_MEDIDA[item.unidade as UnidadeMedida]}</td>
                       <td className="px-4 py-3 text-right text-muted-foreground">
                         {formatCurrency(item.ingredientes.custo_unitario)}
                       </td>
@@ -462,4 +462,3 @@ export default function ProductDetail() {
     </div>
   )
 }
-

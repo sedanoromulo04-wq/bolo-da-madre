@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import type { MovimentacaoEstoque } from '@/types'
+import type { MovimentacaoEstoque, MovimentacaoEstoqueComRelacoes } from '@/types'
 
 export const TIPO_MOVIMENTACAO = {
   entrada: 'Entrada',
@@ -35,7 +35,7 @@ export function useStockMovements(ingredientId?: string) {
       const { data, error } = await query
 
       if (error) throw error
-      return data
+      return data as MovimentacaoEstoqueComRelacoes[]
     },
   })
 }

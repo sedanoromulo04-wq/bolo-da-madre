@@ -83,7 +83,7 @@ export type Database = {
       tipo_movimento_estoque: 'entrada' | 'saida' | 'ajuste' | 'producao'
       tipo_financeiro: 'receita' | 'despesa'
       categoria_financeira: 'venda' | 'ingrediente' | 'embalagem' | 'aluguel' | 'energia' | 'agua' | 'gas' | 'funcionario' | 'marketing' | 'equipamento' | 'ifood_taxa' | 'mercado_livre_taxa' | 'imposto' | 'outro'
-      unidade_medida: 'kg' | 'g' | 'l' | 'ml' | 'un'
+      unidade: 'kg' | 'g' | 'l' | 'ml' | 'un'
       papel_usuario: 'admin' | 'caixa' | 'cozinheira'
       forma_pagamento: 'dinheiro' | 'pix' | 'credito' | 'debito' | 'ifood' | 'mercado_livre'
     }
@@ -166,7 +166,7 @@ export interface Cliente {
 
 export interface Funcionario {
   id: string
-  user_id: string | null
+  user_id: string | null  // Mantido no tipo para compatibilidade, mas não existe no banco
   nome: string
   email: string
   telefone: string | null
@@ -287,4 +287,9 @@ export interface ReceitaComIngrediente extends Receita {
 export interface CompraComFornecedor extends Compra {
   fornecedores: Fornecedor
   itens_compra: (ItemCompra & { ingredientes: Ingrediente })[]
+}
+
+export interface MovimentacaoEstoqueComRelacoes extends MovimentacaoEstoque {
+  ingredientes: { id: string; nome: string; unidade: string } | null
+  funcionarios: { nome: string } | null
 }

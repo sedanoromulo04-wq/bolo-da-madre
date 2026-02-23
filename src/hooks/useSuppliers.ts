@@ -68,7 +68,7 @@ export function useUpdateSupplier() {
     }: { id: string } & Partial<Fornecedor>) => {
       const { data, error } = await supabase
         .from('fornecedores')
-        .update(updates)
+        .update(updates as any)
         .eq('id', id)
         .select()
         .single()

@@ -19,6 +19,7 @@ export type {
   VendaCompleta,
   ReceitaComIngrediente,
   CompraComFornecedor,
+  MovimentacaoEstoqueComRelacoes,
 } from './database'
 
 export interface AiInsight {

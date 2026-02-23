@@ -9,7 +9,6 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { EmptyState } from './EmptyState'
-import { LoadingState } from './LoadingState'
 import { Inbox } from 'lucide-react'
 
 // ---------------------------------------------------------------------------
