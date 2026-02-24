@@ -36,7 +36,7 @@ export default function Ingredients() {
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
         try {
-            const payload = { nome, unidade: unidade as UnidadeMedida, custo_unitario: Number(custo), estoque_minimo: Number(estoqueMin), estoque_atual: Number(estoqueAtual), ativo: true, fornecedor_id: null }
+            const payload = { nome, unidade: unidade as Ingrediente['unidade'], custo_unitario: Number(custo), estoque_minimo: Number(estoqueMin), estoque_atual: Number(estoqueAtual), ativo: true, fornecedor_id: null }
             if (editingId) { await updateMutation.mutateAsync({ id: editingId, ...payload }); toast.success('Ingrediente atualizado!') }
             else { await createMutation.mutateAsync(payload); toast.success('Ingrediente criado!') }
             setIsOpen(false); resetForm()

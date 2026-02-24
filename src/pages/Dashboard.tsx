@@ -23,8 +23,8 @@ import {
 import { useDashboardKpis } from '@/hooks/useDashboardKpis'
 import { useAiInsights } from '@/hooks/useAiInsights'
 import { useSales } from '@/hooks/useSales'
-import { formatCurrency, formatPercent, formatDate, formatNumber } from '@/lib/formatters'
-import { CANAIS_VENDA, STATUS_VENDA } from '@/lib/constants'
+import { formatCurrency, formatDate, formatNumber } from '@/lib/formatters'
+import { STATUS_VENDA } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { Link } from 'react-router-dom'
 
@@ -312,7 +312,7 @@ export default function Dashboard() {
                     boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
                     fontSize: '12px',
                   }}
-                  formatter={(v: number) => [formatCurrency(v), 'Receita']}
+                  formatter={(v: number | undefined) => [formatCurrency(v ?? 0), 'Receita']}
                 />
                 <Area
                   type="monotone"

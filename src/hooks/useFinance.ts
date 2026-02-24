@@ -8,9 +8,9 @@ export const CATEGORIAS_FINANCEIRAS = {
   embalagem: 'Embalagem',
   aluguel: 'Aluguel',
   energia: 'Energia',
-  agua: 'Agua',
-  gas: 'Gas',
-  funcionario: 'Funcionario',
+  agua: 'Água',
+  gas: 'Gás',
+  funcionario: 'Funcionário',
   marketing: 'Marketing',
   equipamento: 'Equipamento',
   ifood_taxa: 'Taxa iFood',
@@ -23,20 +23,18 @@ export function useFinanceTransactions(period?: PeriodFilter) {
   return useQuery({
     queryKey: ['finance-transactions', period],
     queryFn: async () => {
-      let query = supabase
-        .from('lancamentos_financeiros')
-        .select('*')
-        .order('data_lancamento', { ascending: false })
+      let query = supabase.from('lancamentos_financeiros').select('*').order('data_lancamento', { ascending: false })
 
-      if (period) {
-        query = query
-          .gte('data_lancamento', period.startDate)
-          .lte('data_lancamento', period.endDate)
+      if (period?.startDate) {
+        query = query.gte('data_lancamento', period.startDate)
+      }
+      if (period?.endDate) {
+        query = query.lte('data_lancamento', period.endDate)
       }
 
       const { data, error } = await query
       if (error) throw error
-      return data as LancamentoFinanceiro[]
+      return (data ?? []) as LancamentoFinanceiro[]
     },
   })
 }
@@ -47,36 +45,30 @@ export function useCreateTransaction() {
     mutationFn: async (transaction: Omit<LancamentoFinanceiro, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error } = await supabase
         .from('lancamentos_financeiros')
-        .insert(transaction as any)
+        .insert(transaction)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as LancamentoFinanceiro
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['finance-transactions'] })
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['finance-transactions'] }),
   })
 }
 
 export function useUpdateTransaction() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ id, ...transaction }: Partial<LancamentoFinanceiro> & { id: string }) => {
+    mutationFn: async ({ id, ...updates }: Partial<LancamentoFinanceiro> & { id: string }) => {
       const { data, error } = await supabase
         .from('lancamentos_financeiros')
-        .update(transaction as any)
+        .update(updates)
         .eq('id', id)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as LancamentoFinanceiro
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['finance-transactions'] })
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['finance-transactions'] }),
   })
 }
 
@@ -84,15 +76,9 @@ export function useDeleteTransaction() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('lancamentos_financeiros')
-        .delete()
-        .eq('id', id)
-
+      const { error } = await supabase.from('lancamentos_financeiros').delete().eq('id', id)
       if (error) throw error
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['finance-transactions'] })
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['finance-transactions'] }),
   })
 }

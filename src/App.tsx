@@ -1,6 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { ThemeProvider } from 'next-themes'
+import {
+  Monitor, ChefHat, TrendingUp, ArrowLeftRight,
+  Bot, FileBarChart, Settings2
+} from 'lucide-react'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 import { AppLayout } from '@/components/layout/AppLayout'
@@ -20,6 +24,7 @@ import Customers from '@/pages/Customers'
 import Suppliers from '@/pages/Suppliers'
 import Employees from '@/pages/Employees'
 import Categories from '@/pages/Categories'
+import ComingSoon from '@/pages/ComingSoon'
 
 function App() {
   return (
@@ -45,14 +50,42 @@ function App() {
               <Route path="/funcionarios" element={<Employees />} />
               <Route path="/categorias" element={<Categories />} />
 
-              {/* Placeholders for future modules */}
-              <Route path="/pdv" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">🛒</p><p className="mt-2 font-medium">PDV em construção</p></div>} />
-              <Route path="/receitas" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">👨‍🍳</p><p className="mt-2 font-medium">Gestão de Receitas em construção</p></div>} />
-              <Route path="/dre" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">📊</p><p className="mt-2 font-medium">DRE em construção</p></div>} />
-              <Route path="/fluxo-caixa" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">💰</p><p className="mt-2 font-medium">Fluxo de Caixa em construção</p></div>} />
-              <Route path="/ia" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">🤖</p><p className="mt-2 font-medium">Assistente IA em construção</p></div>} />
-              <Route path="/relatorios" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">📋</p><p className="mt-2 font-medium">Relatórios em construção</p></div>} />
-              <Route path="/configuracoes" element={<div className="p-4 text-muted-foreground text-center py-20"><p className="text-2xl">⚙️</p><p className="mt-2 font-medium">Configurações em construção</p></div>} />
+              {/* Módulos em desenvolvimento */}
+              <Route path="/pdv" element={
+                <ComingSoon icon={Monitor} title="Ponto de Venda (PDV)"
+                  description="Um caixa completo e intuitivo para registrar vendas presenciais com agilidade."
+                  features={['Leitura de código de barras', 'Múltiplas formas de pagamento', 'Emissão de cupom', 'Integração com estoque em tempo real']} />
+              } />
+              <Route path="/receitas" element={
+                <ComingSoon icon={ChefHat} title="Gestão de Receitas"
+                  description="Gerencie as receitas da sua confeitaria com controle de ingredientes e custo por unidade."
+                  features={['Fichas técnicas detalhadas', 'Cálculo automático de custo', 'Controle de rendimento', 'Vínculo com produtos']} />
+              } />
+              <Route path="/dre" element={
+                <ComingSoon icon={TrendingUp} title="DRE — Demonstrativo de Resultado"
+                  description="Visualize o desempenho financeiro do período com receitas, despesas e lucro líquido."
+                  features={['Comparativo mensal', 'Exportação em PDF e Excel', 'Grupos de contas personalizáveis', 'Gráfico de evolução']} />
+              } />
+              <Route path="/fluxo-caixa" element={
+                <ComingSoon icon={ArrowLeftRight} title="Fluxo de Caixa"
+                  description="Acompanhe entradas e saídas diárias e projete o saldo futuro do seu negócio."
+                  features={['Projeção de 30/60/90 dias', 'Alertas de saldo negativo', 'Categorias personalizadas', 'Integração com lançamentos financeiros']} />
+              } />
+              <Route path="/ia" element={
+                <ComingSoon icon={Bot} title="Assistente com IA"
+                  description="Um assistente inteligente que analisa seus dados e sugere ações para melhorar o negócio."
+                  features={['Insights automáticos de vendas', 'Previsão de demanda', 'Sugestões de precificação', 'Chat em linguagem natural']} />
+              } />
+              <Route path="/relatorios" element={
+                <ComingSoon icon={FileBarChart} title="Relatórios Avançados"
+                  description="Relatórios detalhados sobre vendas, estoque, clientes e desempenho da equipe."
+                  features={['Filtros por período e canal', 'Exportação CSV / PDF / Excel', 'Gráficos interativos', 'Relatórios agendados por e-mail']} />
+              } />
+              <Route path="/configuracoes" element={
+                <ComingSoon icon={Settings2} title="Configurações"
+                  description="Personalize o sistema conforme as necessidades da sua confeitaria."
+                  features={['Dados da empresa', 'Integração com iFood e Mercado Livre', 'Gerenciamento de usuários e permissões', 'Backup e exportação de dados']} />
+              } />
             </Route>
 
             {/* Catch all */}

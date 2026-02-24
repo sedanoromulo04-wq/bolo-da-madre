@@ -4,9 +4,9 @@ import type { MovimentacaoEstoque, MovimentacaoEstoqueComRelacoes } from '@/type
 
 export const TIPO_MOVIMENTACAO = {
   entrada: 'Entrada',
-  saida: 'Saida',
+  saida: 'Saída',
   ajuste: 'Ajuste',
-  producao: 'Producao'
+  producao: 'Produção',
 }
 
 export function useStockMovements(ingredientId?: string) {
@@ -15,17 +15,7 @@ export function useStockMovements(ingredientId?: string) {
     queryFn: async () => {
       let query = supabase
         .from('movimentacoes_estoque')
-        .select(`
-          *,
-          ingredientes (
-            id,
-            nome,
-            unidade
-          ),
-          funcionarios (
-            nome
-          )
-        `)
+        .select('*, ingredientes(nome, unidade), funcionarios(nome)')
         .order('created_at', { ascending: false })
 
       if (ingredientId) {
@@ -33,9 +23,8 @@ export function useStockMovements(ingredientId?: string) {
       }
 
       const { data, error } = await query
-
       if (error) throw error
-      return data as MovimentacaoEstoqueComRelacoes[]
+      return (data ?? []) as MovimentacaoEstoqueComRelacoes[]
     },
   })
 }
@@ -46,12 +35,11 @@ export function useCreateStockMovement() {
     mutationFn: async (movement: Omit<MovimentacaoEstoque, 'id' | 'created_at'>) => {
       const { data, error } = await supabase
         .from('movimentacoes_estoque')
-        .insert(movement as any)
+        .insert(movement)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as MovimentacaoEstoque
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['stock-movements'] })

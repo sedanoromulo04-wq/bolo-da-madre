@@ -6,18 +6,13 @@ export function useCustomers(filters?: { search?: string }) {
   return useQuery({
     queryKey: ['clientes', filters],
     queryFn: async () => {
-      let query = supabase
-        .from('clientes')
-        .select('*')
-        .order('nome')
-
+      let query = supabase.from('clientes').select('*').order('nome')
       if (filters?.search) {
         query = query.ilike('nome', `%${filters.search}%`)
       }
-
       const { data, error } = await query
       if (error) throw error
-      return data as Cliente[]
+      return (data ?? []) as Cliente[]
     },
   })
 }
@@ -31,7 +26,6 @@ export function useCustomer(id: string | undefined) {
         .select('*')
         .eq('id', id!)
         .single()
-
       if (error) throw error
       return data as Cliente
     },
@@ -45,10 +39,9 @@ export function useCustomerHistory(clienteId: string | undefined) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('vendas')
-        .select('*, itens_venda(*, produtos(*)), clientes(*)')
+        .select('*, itens_venda(*, produtos(*))')
         .eq('cliente_id', clienteId!)
         .order('data_venda', { ascending: false })
-
       if (error) throw error
       return data as VendaCompleta[]
     },
@@ -60,19 +53,15 @@ export function useCreateCustomer() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (
-      customer: Omit<
-        Cliente,
-        'id' | 'created_at' | 'updated_at' | 'total_compras' | 'quantidade_pedidos' | 'ultima_compra'
-      >
+      customer: Omit<Cliente, 'id' | 'created_at' | 'updated_at' | 'total_compras' | 'quantidade_pedidos' | 'ultima_compra'>
     ) => {
       const { data, error } = await supabase
         .from('clientes')
         .insert(customer)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Cliente
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['clientes'] }),
   })
@@ -81,19 +70,15 @@ export function useCreateCustomer() {
 export function useUpdateCustomer() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({
-      id,
-      ...updates
-    }: { id: string } & Partial<Cliente>) => {
+    mutationFn: async ({ id, ...updates }: { id: string } & Partial<Cliente>) => {
       const { data, error } = await supabase
         .from('clientes')
         .update(updates)
         .eq('id', id)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Cliente
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['clientes'] }),
   })
@@ -103,11 +88,7 @@ export function useDeleteCustomer() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('clientes')
-        .delete()
-        .eq('id', id)
-
+      const { error } = await supabase.from('clientes').delete().eq('id', id)
       if (error) throw error
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['clientes'] }),

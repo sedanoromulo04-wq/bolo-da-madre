@@ -1,82 +1,104 @@
+// Helper: adiciona index signature para satisfazer Record<string, unknown>
+// exigido pelo GenericTable do @supabase/postgrest-js v2.95+
+type DR<T extends object> = T & Record<string, unknown>
+
+// Estrutura completa exigida pelo @supabase/supabase-js v2
 export type Database = {
   public: {
     Tables: {
       categorias: {
-        Row: Categoria
-        Insert: Omit<Categoria, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Categoria, 'id'>>
+        Row: DR<Categoria>
+        Insert: DR<Omit<Categoria, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Categoria, 'id'>>>
+        Relationships: []
       }
       ingredientes: {
-        Row: Ingrediente
-        Insert: Omit<Ingrediente, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Ingrediente, 'id'>>
+        Row: DR<Ingrediente>
+        Insert: DR<Omit<Ingrediente, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Ingrediente, 'id'>>>
+        Relationships: []
       }
       produtos: {
-        Row: Produto
-        Insert: Omit<Produto, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Produto, 'id'>>
+        Row: DR<Produto>
+        Insert: DR<Omit<Produto, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Produto, 'id'>>>
+        Relationships: []
       }
       receitas: {
-        Row: Receita
-        Insert: Omit<Receita, 'id'>
-        Update: Partial<Omit<Receita, 'id'>>
+        Row: DR<Receita>
+        Insert: DR<Omit<Receita, 'id'>>
+        Update: DR<Partial<Omit<Receita, 'id'>>>
+        Relationships: []
       }
       fornecedores: {
-        Row: Fornecedor
-        Insert: Omit<Fornecedor, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Fornecedor, 'id'>>
+        Row: DR<Fornecedor>
+        Insert: DR<Omit<Fornecedor, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Fornecedor, 'id'>>>
+        Relationships: []
       }
       clientes: {
-        Row: Cliente
-        Insert: Omit<Cliente, 'id' | 'created_at' | 'updated_at' | 'total_compras' | 'quantidade_pedidos' | 'ultima_compra'>
-        Update: Partial<Omit<Cliente, 'id'>>
+        Row: DR<Cliente>
+        Insert: DR<Omit<Cliente, 'id' | 'created_at' | 'updated_at' | 'total_compras' | 'quantidade_pedidos' | 'ultima_compra'>>
+        Update: DR<Partial<Omit<Cliente, 'id'>>>
+        Relationships: []
       }
       funcionarios: {
-        Row: Funcionario
-        Insert: Omit<Funcionario, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Funcionario, 'id'>>
+        Row: DR<Funcionario>
+        Insert: DR<Omit<Funcionario, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Funcionario, 'id'>>>
+        Relationships: []
       }
       vendas: {
-        Row: Venda
-        Insert: Omit<Venda, 'id' | 'numero_venda' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<Venda, 'id' | 'numero_venda'>>
+        Row: DR<Venda>
+        Insert: DR<Omit<Venda, 'id' | 'numero_venda' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<Venda, 'id' | 'numero_venda'>>>
+        Relationships: []
       }
       itens_venda: {
-        Row: ItemVenda
-        Insert: Omit<ItemVenda, 'id'>
-        Update: Partial<Omit<ItemVenda, 'id'>>
+        Row: DR<ItemVenda>
+        Insert: DR<Omit<ItemVenda, 'id'>>
+        Update: DR<Partial<Omit<ItemVenda, 'id'>>>
+        Relationships: []
       }
       movimentacoes_estoque: {
-        Row: MovimentacaoEstoque
-        Insert: Omit<MovimentacaoEstoque, 'id' | 'created_at'>
-        Update: Partial<Omit<MovimentacaoEstoque, 'id'>>
+        Row: DR<MovimentacaoEstoque>
+        Insert: DR<Omit<MovimentacaoEstoque, 'id' | 'created_at'>>
+        Update: DR<Partial<Omit<MovimentacaoEstoque, 'id'>>>
+        Relationships: []
       }
       compras: {
-        Row: Compra
-        Insert: Omit<Compra, 'id' | 'created_at'>
-        Update: Partial<Omit<Compra, 'id'>>
+        Row: DR<Compra>
+        Insert: DR<Omit<Compra, 'id' | 'created_at'>>
+        Update: DR<Partial<Omit<Compra, 'id'>>>
+        Relationships: []
       }
       itens_compra: {
-        Row: ItemCompra
-        Insert: Omit<ItemCompra, 'id'>
-        Update: Partial<Omit<ItemCompra, 'id'>>
+        Row: DR<ItemCompra>
+        Insert: DR<Omit<ItemCompra, 'id'>>
+        Update: DR<Partial<Omit<ItemCompra, 'id'>>>
+        Relationships: []
       }
       lancamentos_financeiros: {
-        Row: LancamentoFinanceiro
-        Insert: Omit<LancamentoFinanceiro, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<LancamentoFinanceiro, 'id'>>
+        Row: DR<LancamentoFinanceiro>
+        Insert: DR<Omit<LancamentoFinanceiro, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<LancamentoFinanceiro, 'id'>>>
+        Relationships: []
       }
       ai_conversas: {
-        Row: AiConversa
-        Insert: Omit<AiConversa, 'id' | 'created_at' | 'updated_at'>
-        Update: Partial<Omit<AiConversa, 'id'>>
+        Row: DR<AiConversa>
+        Insert: DR<Omit<AiConversa, 'id' | 'created_at' | 'updated_at'>>
+        Update: DR<Partial<Omit<AiConversa, 'id'>>>
+        Relationships: []
       }
       ai_mensagens: {
-        Row: AiMensagem
-        Insert: Omit<AiMensagem, 'id' | 'created_at'>
-        Update: Partial<Omit<AiMensagem, 'id'>>
+        Row: DR<AiMensagem>
+        Insert: DR<Omit<AiMensagem, 'id' | 'created_at'>>
+        Update: DR<Partial<Omit<AiMensagem, 'id'>>>
+        Relationships: []
       }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
     Enums: {
       canal_venda: 'ifood' | 'site' | 'loja_fisica' | 'mercado_livre'
       status_venda: 'pendente' | 'confirmada' | 'em_producao' | 'pronta' | 'entregue' | 'cancelada'
@@ -87,6 +109,7 @@ export type Database = {
       papel_usuario: 'admin' | 'caixa' | 'cozinheira'
       forma_pagamento: 'dinheiro' | 'pix' | 'credito' | 'debito' | 'ifood' | 'mercado_livre'
     }
+    CompositeTypes: Record<string, never>
   }
 }
 

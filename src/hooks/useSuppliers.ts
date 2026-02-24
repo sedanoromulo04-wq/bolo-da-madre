@@ -6,19 +6,13 @@ export function useSuppliers(filters?: { search?: string }) {
   return useQuery({
     queryKey: ['fornecedores', filters],
     queryFn: async () => {
-      let query = supabase
-        .from('fornecedores')
-        .select('*')
-        .eq('ativo', true)
-        .order('nome')
-
+      let query = supabase.from('fornecedores').select('*').eq('ativo', true).order('nome')
       if (filters?.search) {
         query = query.ilike('nome', `%${filters.search}%`)
       }
-
       const { data, error } = await query
       if (error) throw error
-      return data as Fornecedor[]
+      return (data ?? []) as Fornecedor[]
     },
   })
 }
@@ -32,7 +26,6 @@ export function useSupplier(id: string | undefined) {
         .select('*')
         .eq('id', id!)
         .single()
-
       if (error) throw error
       return data as Fornecedor
     },
@@ -43,17 +36,14 @@ export function useSupplier(id: string | undefined) {
 export function useCreateSupplier() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (
-      supplier: Omit<Fornecedor, 'id' | 'created_at' | 'updated_at'>
-    ) => {
+    mutationFn: async (supplier: Omit<Fornecedor, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error } = await supabase
         .from('fornecedores')
         .insert(supplier)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Fornecedor
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['fornecedores'] }),
   })
@@ -62,19 +52,15 @@ export function useCreateSupplier() {
 export function useUpdateSupplier() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({
-      id,
-      ...updates
-    }: { id: string } & Partial<Fornecedor>) => {
+    mutationFn: async ({ id, ...updates }: { id: string } & Partial<Fornecedor>) => {
       const { data, error } = await supabase
         .from('fornecedores')
-        .update(updates as any)
+        .update(updates)
         .eq('id', id)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Fornecedor
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['fornecedores'] }),
   })
@@ -84,11 +70,7 @@ export function useDeleteSupplier() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('fornecedores')
-        .update({ ativo: false })
-        .eq('id', id)
-
+      const { error } = await supabase.from('fornecedores').update({ ativo: false }).eq('id', id)
       if (error) throw error
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['fornecedores'] }),

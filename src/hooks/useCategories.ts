@@ -6,19 +6,13 @@ export function useCategories(filters?: { search?: string }) {
   return useQuery({
     queryKey: ['categorias', filters],
     queryFn: async () => {
-      let query = supabase
-        .from('categorias')
-        .select('*')
-        .eq('ativo', true)
-        .order('nome')
-
+      let query = supabase.from('categorias').select('*').order('nome')
       if (filters?.search) {
         query = query.ilike('nome', `%${filters.search}%`)
       }
-
       const { data, error } = await query
       if (error) throw error
-      return data as Categoria[]
+      return (data ?? []) as Categoria[]
     },
   })
 }
@@ -32,7 +26,6 @@ export function useCategory(id: string | undefined) {
         .select('*')
         .eq('id', id!)
         .single()
-
       if (error) throw error
       return data as Categoria
     },
@@ -43,17 +36,14 @@ export function useCategory(id: string | undefined) {
 export function useCreateCategory() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (
-      category: Omit<Categoria, 'id' | 'created_at' | 'updated_at'>
-    ) => {
+    mutationFn: async (category: Omit<Categoria, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error } = await supabase
         .from('categorias')
         .insert(category)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Categoria
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['categorias'] }),
   })
@@ -62,19 +52,15 @@ export function useCreateCategory() {
 export function useUpdateCategory() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({
-      id,
-      ...updates
-    }: { id: string } & Partial<Categoria>) => {
+    mutationFn: async ({ id, ...updates }: { id: string } & Partial<Categoria>) => {
       const { data, error } = await supabase
         .from('categorias')
         .update(updates)
         .eq('id', id)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Categoria
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['categorias'] }),
   })
@@ -84,11 +70,7 @@ export function useDeleteCategory() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('categorias')
-        .update({ ativo: false })
-        .eq('id', id)
-
+      const { error } = await supabase.from('categorias').delete().eq('id', id)
       if (error) throw error
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['categorias'] }),

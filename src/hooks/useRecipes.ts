@@ -10,7 +10,6 @@ export function useRecipesByProduct(produtoId: string | undefined) {
         .from('receitas')
         .select('*, ingredientes(*)')
         .eq('produto_id', produtoId!)
-
       if (error) throw error
       return data as ReceitaComIngrediente[]
     },
@@ -27,9 +26,8 @@ export function useCreateRecipeItem() {
         .insert(item)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Receita
     },
     onSuccess: (_data, variables) => {
       qc.invalidateQueries({ queryKey: ['receitas', variables.produto_id] })
@@ -42,11 +40,7 @@ export function useDeleteRecipeItem() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('receitas')
-        .delete()
-        .eq('id', id)
-
+      const { error } = await supabase.from('receitas').delete().eq('id', id)
       if (error) throw error
     },
     onSuccess: () => {
@@ -62,17 +56,14 @@ export function useProductCost(produtoId: string | undefined) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('receitas')
-        .select('*, ingredientes(*)')
+        .select('*, ingredientes(custo_unitario)')
         .eq('produto_id', produtoId!)
 
       if (error) throw error
 
-      const items = data as ReceitaComIngrediente[]
-      const totalCost = items.reduce((sum, item) => {
-        return sum + item.quantidade * item.ingredientes.custo_unitario
+      return (data ?? []).reduce((sum, item: any) => {
+        return sum + (item.quantidade * (item.ingredientes?.custo_unitario || 0))
       }, 0)
-
-      return totalCost
     },
     enabled: !!produtoId,
   })

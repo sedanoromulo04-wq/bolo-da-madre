@@ -1,7 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
-import { CakeSlice, Eye, EyeOff, Mail, Lock, Sparkles } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
+
+// Bakery background image — same used in the Stitch reference design
+const BAKERY_BG =
+  "https://lh3.googleusercontent.com/aida-public/AB6AXuDDo49wFdB190AAN0-02EEepY6rdLSsEJ4er4IhzyY4E9yFUzSIeOSfHgqD2cywxKN6jehVo1nhjxe8l9T3_K3aURj0Hhze-3Q9OaEo2myve75VOvI8DYx91c2TLHuA33Ob7WbZVyRm3FSM21j1qX8d8lXiZG2vdfhKAaXutAmBnJQIpq3JN34-LKK24W2JnzJTaOBsZWMv_H1dkCz7pferm98k3hiSXUYO97QtWDITCG2enWMu1N8b3juqVc-WGeWPaLMj3ZXyZDk"
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -28,91 +32,116 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen">
-      {/* Left Hero Panel */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-800 via-amber-900 to-stone-900" />
+    <div className="flex min-h-screen w-full">
 
-        {/* Decorative Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-2 border-white/20" />
-          <div className="absolute top-40 right-20 w-48 h-48 rounded-full border-2 border-white/10" />
-          <div className="absolute bottom-20 left-1/4 w-24 h-24 rounded-full border-2 border-white/15" />
-          <div className="absolute bottom-40 right-10 w-40 h-40 rounded-full border-2 border-white/10" />
-        </div>
+      {/* ── Left Hero Panel ───────────────────────────────────────────── */}
+      <div className="relative hidden lg:flex lg:w-1/2 flex-col items-center justify-center overflow-hidden">
+
+        {/* Background photo */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('${BAKERY_BG}')` }}
+        />
+
+        {/* Gradient overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom right, rgba(145,64,13,0.88), rgba(67,30,6,0.93))',
+          }}
+        />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-center justify-center w-full px-12">
-          {/* Logo Icon */}
-          <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 shadow-2xl">
-            <CakeSlice className="h-12 w-12 text-amber-200" />
+        <div className="relative z-10 px-12 text-center text-white">
+          {/* Icon */}
+          <div className="mb-6 flex justify-center">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/10 text-5xl shadow-2xl backdrop-blur-sm">
+              🎂
+            </div>
           </div>
 
-          {/* Title */}
-          <h1 className="text-5xl font-bold text-white tracking-tight mb-3">
+          <h1 className="mb-4 text-6xl font-black tracking-tight drop-shadow-md">
             Bolo da Madre
           </h1>
-          <p className="text-xl text-amber-200/80 font-light mb-8">
+          <p className="inline-block border-t border-white/30 pt-4 text-xl font-light uppercase tracking-widest opacity-90">
             Sistema de Gestão Inteligente
           </p>
 
-          {/* Divider */}
-          <div className="w-16 h-0.5 bg-amber-400/40 rounded-full mb-8" />
-
-          {/* Features */}
-          <div className="space-y-4 text-center max-w-sm">
-            <div className="flex items-center gap-3 text-amber-100/70">
-              <Sparkles className="h-5 w-5 text-amber-300 shrink-0" />
-              <span className="text-sm">Gestão completa da sua confeitaria</span>
-            </div>
-            <div className="flex items-center gap-3 text-amber-100/70">
-              <Sparkles className="h-5 w-5 text-amber-300 shrink-0" />
-              <span className="text-sm">Controle de vendas, estoque e finanças</span>
-            </div>
-            <div className="flex items-center gap-3 text-amber-100/70">
-              <Sparkles className="h-5 w-5 text-amber-300 shrink-0" />
-              <span className="text-sm">Insights inteligentes com IA</span>
-            </div>
+          {/* Feature icons */}
+          <div className="mt-16 flex flex-wrap justify-center gap-10 opacity-75">
+            {[
+              { icon: '📈', label: 'Vendas' },
+              { icon: '📦', label: 'Estoque' },
+              { icon: '👥', label: 'Equipe' },
+            ].map(({ icon, label }) => (
+              <div key={label} className="flex flex-col items-center gap-2">
+                <span className="text-2xl">{icon}</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider">{label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom gradient fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-stone-900/50 to-transparent" />
+        {/* Decorative bottom-left */}
+        <div className="absolute bottom-8 left-8 text-9xl opacity-10 select-none">
+          🌿
+        </div>
       </div>
 
-      {/* Right Form Panel */}
-      <div className="flex w-full items-center justify-center bg-background px-6 py-12 lg:w-1/2">
-        <div className="w-full max-w-md">
-          {/* Mobile Logo (shown only on small screens) */}
-          <div className="mb-8 text-center lg:hidden">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
-              <CakeSlice className="h-8 w-8 text-primary-foreground" />
-            </div>
-            <h1 className="text-2xl font-bold text-foreground">Bolo da Madre</h1>
-            <p className="text-muted-foreground">Sistema de Gestão Inteligente</p>
-          </div>
+      {/* ── Right Form Panel ──────────────────────────────────────────── */}
+      <div
+        className="flex w-full lg:w-1/2 flex-col items-center justify-center p-6"
+        style={{ background: '#FFFBF5' }}
+      >
+        {/* Mobile brand (only on small screens) */}
+        <div className="mb-10 text-center lg:hidden">
+          <h1 className="text-4xl font-black" style={{ color: '#91400D' }}>
+            Bolo da Madre
+          </h1>
+          <p className="text-sm text-slate-500">Sistema de Gestão</p>
+        </div>
 
-          {/* Form Card */}
-          <div className="rounded-2xl border bg-card p-8 shadow-lg backdrop-blur-sm">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-card-foreground">Bem-vindo de volta</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Entre com suas credenciais para acessar o sistema</p>
+        <div className="w-full max-w-[440px]">
+          {/* Login Card — glassmorphism */}
+          <div
+            className="rounded-2xl p-8 shadow-2xl md:p-10"
+            style={{
+              background: 'rgba(255,255,255,0.75)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              border: '1px solid rgba(255,255,255,0.4)',
+              boxShadow: '0 25px 50px -12px rgba(145,64,13,0.12)',
+            }}
+          >
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold text-slate-900">
+                Bem-vindo de volta
+              </h2>
+              <p className="mt-1 text-slate-500">
+                Acesse sua conta para gerenciar sua padaria
+              </p>
             </div>
 
             {error && (
-              <div className="mb-4 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive border border-destructive/20">
+              <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-foreground">
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="email"
+                  className="ml-1 block text-sm font-semibold text-slate-700"
+                >
                   E-mail
                 </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <div className="group relative">
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 pointer-events-none transition-colors group-focus-within:text-amber-700">
+                    <Mail size={18} />
+                  </div>
                   <input
                     id="email"
                     type="email"
@@ -120,74 +149,102 @@ export default function Login() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="seu@email.com"
                     required
-                    className="w-full rounded-xl border bg-background pl-10 pr-4 py-3 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-primary/50"
+                    className="block w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-amber-700 focus:ring-2"
+                    style={{ '--tw-ring-color': 'rgba(145,64,13,0.15)' } as React.CSSProperties}
                   />
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-foreground">
-                  Senha
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              {/* Password */}
+              <div className="space-y-1.5">
+                <div className="ml-1 flex items-center justify-between">
+                  <label
+                    htmlFor="password"
+                    className="text-sm font-semibold text-slate-700"
+                  >
+                    Senha
+                  </label>
+                  <button
+                    type="button"
+                    className="text-xs font-medium hover:underline"
+                    style={{ color: '#91400D' }}
+                  >
+                    Esqueceu a senha?
+                  </button>
+                </div>
+                <div className="group relative">
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 pointer-events-none transition-colors group-focus-within:text-amber-700">
+                    <Lock size={18} />
+                  </div>
                   <input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Sua senha"
+                    placeholder="••••••••"
                     required
-                    className="w-full rounded-xl border bg-background pl-10 pr-12 py-3 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-primary/50"
+                    className="block w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-12 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-amber-700 focus:ring-2"
+                    style={{ '--tw-ring-color': 'rgba(145,64,13,0.15)' } as React.CSSProperties}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-600 transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end">
-                <button type="button" className="text-xs text-primary hover:underline font-medium">
-                  Esqueceu a senha?
-                </button>
-              </div>
-
+              {/* Submit */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-50 active:scale-[0.98]"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold text-white shadow-lg transition-all active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50"
+                style={{
+                  background: '#91400D',
+                  boxShadow: '0 10px 25px -8px rgba(145,64,13,0.35)',
+                }}
               >
                 {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                     Entrando...
-                  </span>
+                  </>
                 ) : (
                   'Entrar'
                 )}
               </button>
             </form>
 
-            <div className="mt-8 text-center">
-              <div className="relative mb-6">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card px-2 text-muted-foreground">ou</span>
-                </div>
+            {/* Divider */}
+            <div className="relative my-8">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-200" />
               </div>
-              <p className="text-sm text-muted-foreground">
-                Não tem uma conta?{' '}
-                <Link to="/register" className="font-semibold text-primary hover:underline">
-                  Cadastre-se
-                </Link>
-              </p>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-white px-4 text-slate-500">ou continue com</span>
+              </div>
             </div>
+
+            {/* Register link */}
+            <p className="text-center text-sm text-slate-600">
+              Não tem uma conta?{' '}
+              <Link
+                to="/register"
+                className="font-bold hover:underline underline-offset-4"
+                style={{ color: '#91400D' }}
+              >
+                Registre-se
+              </Link>
+            </p>
+          </div>
+
+          {/* Footer decorative icons */}
+          <div className="mt-10 flex items-center justify-center gap-6 text-slate-300">
+            <span className="text-3xl">🎂</span>
+            <span className="text-3xl">🍪</span>
+            <span className="text-3xl">🍰</span>
           </div>
         </div>
       </div>

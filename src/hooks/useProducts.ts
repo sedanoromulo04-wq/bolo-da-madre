@@ -6,11 +6,7 @@ export function useProducts(filters?: { search?: string; categoriaId?: string })
   return useQuery({
     queryKey: ['produtos', filters],
     queryFn: async () => {
-      let query = supabase
-        .from('produtos')
-        .select('*, categorias(nome)')
-        .eq('ativo', true)
-        .order('nome')
+      let query = supabase.from('produtos').select('*, categorias(nome)').eq('ativo', true).order('nome')
 
       if (filters?.search) {
         query = query.ilike('nome', `%${filters.search}%`)
@@ -21,7 +17,7 @@ export function useProducts(filters?: { search?: string; categoriaId?: string })
 
       const { data, error } = await query
       if (error) throw error
-      return data as ProdutoComCategoria[]
+      return (data ?? []) as ProdutoComCategoria[]
     },
   })
 }
@@ -35,7 +31,6 @@ export function useProduct(id: string | undefined) {
         .select('*, categorias(nome)')
         .eq('id', id!)
         .single()
-
       if (error) throw error
       return data as ProdutoComCategoria
     },
@@ -46,17 +41,14 @@ export function useProduct(id: string | undefined) {
 export function useCreateProduct() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (
-      product: Omit<Produto, 'id' | 'created_at' | 'updated_at'>
-    ) => {
+    mutationFn: async (product: Omit<Produto, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error } = await supabase
         .from('produtos')
         .insert(product)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Produto
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['produtos'] }),
   })
@@ -65,19 +57,15 @@ export function useCreateProduct() {
 export function useUpdateProduct() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({
-      id,
-      ...updates
-    }: { id: string } & Partial<Produto>) => {
+    mutationFn: async ({ id, ...updates }: { id: string } & Partial<Produto>) => {
       const { data, error } = await supabase
         .from('produtos')
         .update(updates)
         .eq('id', id)
         .select()
         .single()
-
       if (error) throw error
-      return data
+      return data as Produto
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['produtos'] }),
   })
@@ -87,11 +75,7 @@ export function useDeleteProduct() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('produtos')
-        .update({ ativo: false })
-        .eq('id', id)
-
+      const { error } = await supabase.from('produtos').update({ ativo: false }).eq('id', id)
       if (error) throw error
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['produtos'] }),

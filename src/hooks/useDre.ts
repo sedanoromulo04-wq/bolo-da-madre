@@ -1,94 +1,89 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import type { LancamentoFinanceiro, DreData } from '@/types'
+import type { DreData } from '@/types'
 
 export function useDre(startDate: string, endDate: string) {
   return useQuery({
     queryKey: ['dre', startDate, endDate],
     queryFn: async () => {
+      // Busca todos os lançamentos financeiros no período
       const { data, error } = await supabase
         .from('lancamentos_financeiros')
         .select('*')
         .gte('data_lancamento', startDate)
         .lte('data_lancamento', endDate)
+        .eq('pago', true)
 
       if (error) throw error
 
-      const lancamentos = data as LancamentoFinanceiro[]
+      const transactions = data || []
 
-      const sumByCategoria = (tipo: string, categoria: string): number =>
-        lancamentos
-          .filter((l) => l.tipo === tipo && l.categoria === categoria)
-          .reduce((sum, l) => sum + l.valor, 0)
-
-      const sumByTipo = (tipo: string): number =>
-        lancamentos
-          .filter((l) => l.tipo === tipo)
-          .reduce((sum, l) => sum + l.valor, 0)
-
-      // Receitas
-      const receitaBruta = sumByTipo('receita')
-      const taxasPlataforma =
-        sumByCategoria('despesa', 'ifood_taxa') +
-        sumByCategoria('despesa', 'mercado_livre_taxa')
-      const descontos = 0 // Descontos are embedded in vendas, not in lancamentos
-      const receitaLiquida = receitaBruta - taxasPlataforma - descontos
-
-      // CMV (Custo das Mercadorias Vendidas)
-      const cmv =
-        sumByCategoria('despesa', 'ingrediente') +
-        sumByCategoria('despesa', 'embalagem')
-
-      const lucroBruto = receitaLiquida - cmv
-
-      // Despesas Operacionais
-      const aluguel = sumByCategoria('despesa', 'aluguel')
-      const energia = sumByCategoria('despesa', 'energia')
-      const agua = sumByCategoria('despesa', 'agua')
-      const gas = sumByCategoria('despesa', 'gas')
-      const funcionarios = sumByCategoria('despesa', 'funcionario')
-      const marketing = sumByCategoria('despesa', 'marketing')
-      const embalagens = sumByCategoria('despesa', 'embalagem')
-      const equipamentos = sumByCategoria('despesa', 'equipamento')
-      const outros = sumByCategoria('despesa', 'outro')
-      const totalDespesasOp =
-        aluguel + energia + agua + gas + funcionarios + marketing + embalagens + equipamentos + outros
-
-      const resultadoOperacional = lucroBruto - totalDespesasOp
-
-      // Impostos
-      const impostos = sumByCategoria('despesa', 'imposto')
-
-      const resultadoLiquido = resultadoOperacional - impostos
-
-      const margemBruta = receitaBruta > 0 ? (lucroBruto / receitaBruta) * 100 : 0
-      const margemLiquida = receitaBruta > 0 ? (resultadoLiquido / receitaBruta) * 100 : 0
-
-      return {
-        receitaBruta,
-        taxasPlataforma,
-        descontos,
-        receitaLiquida,
-        cmv,
-        lucroBruto,
+      // Agregação dos valores para o DRE
+      const result: DreData = {
+        receitaBruta: 0,
+        taxasPlataforma: 0,
+        descontos: 0,
+        receitaLiquida: 0,
+        cmv: 0,
+        lucroBruto: 0,
         despesasOperacionais: {
-          aluguel,
-          energia,
-          agua,
-          gas,
-          funcionarios,
-          marketing,
-          embalagens,
-          equipamentos,
-          outros,
-          total: totalDespesasOp,
+          aluguel: 0,
+          energia: 0,
+          agua: 0,
+          gas: 0,
+          funcionarios: 0,
+          marketing: 0,
+          embalagens: 0,
+          equipamentos: 0,
+          outros: 0,
+          total: 0,
         },
-        resultadoOperacional,
-        impostos,
-        resultadoLiquido,
-        margemBruta,
-        margemLiquida,
-      } as DreData
+        resultadoOperacional: 0,
+        impostos: 0,
+        resultadoLiquido: 0,
+        margemBruta: 0,
+        margemLiquida: 0,
+      }
+
+      transactions.forEach(t => {
+        const valor = Number(t.valor)
+        if (t.tipo === 'receita') {
+          if (t.categoria === 'venda') result.receitaBruta += valor
+        } else {
+          // Despesas
+          if (t.categoria === 'ifood_taxa' || t.categoria === 'mercado_livre_taxa') {
+            result.taxasPlataforma += valor
+          } else if (t.categoria === 'imposto') {
+            result.impostos += valor
+          } else if (t.categoria === 'ingrediente') {
+            result.cmv += valor
+          } else {
+            // Despesas operacionais
+            const cat = t.categoria as keyof typeof result.despesasOperacionais
+            if (result.despesasOperacionais.hasOwnProperty(cat)) {
+              (result.despesasOperacionais as any)[cat] += valor
+            } else if (t.categoria === 'embalagem') {
+              result.despesasOperacionais.embalagens += valor
+            } else if (t.categoria === 'equipamento') {
+              result.despesasOperacionais.equipamentos += valor
+            } else {
+              result.despesasOperacionais.outros += valor
+            }
+            result.despesasOperacionais.total += valor
+          }
+        }
+      })
+
+      // Cálculos finais
+      result.receitaLiquida = result.receitaBruta - result.taxasPlataforma - result.descontos
+      result.lucroBruto = result.receitaLiquida - result.cmv
+      result.resultadoOperacional = result.lucroBruto - result.despesasOperacionais.total
+      result.resultadoLiquido = result.resultadoOperacional - result.impostos
+
+      result.margemBruta = result.receitaLiquida > 0 ? (result.lucroBruto / result.receitaLiquida) * 100 : 0
+      result.margemLiquida = result.receitaLiquida > 0 ? (result.resultadoLiquido / result.receitaLiquida) * 100 : 0
+
+      return result
     },
     enabled: !!startDate && !!endDate,
   })
