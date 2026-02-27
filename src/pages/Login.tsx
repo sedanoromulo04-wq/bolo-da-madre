@@ -164,7 +164,18 @@ export default function Login() {
                     type="button"
                     className="text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                     onClick={async () => {
-                      // ... existing logic ...
+                      if (!email) {
+                        toast.error('Digite seu e-mail acima primeiro')
+                        return
+                      }
+                      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                        redirectTo: `${window.location.origin}/login`,
+                      })
+                      if (error) {
+                        toast.error('Erro ao enviar e-mail: ' + error.message)
+                      } else {
+                        toast.success('E-mail de recuperação enviado! Verifique sua caixa de entrada.')
+                      }
                     }}
                   >
                     Recovery
