@@ -189,7 +189,7 @@ export interface Cliente {
 
 export interface Funcionario {
   id: string
-  user_id: string | null  // Mantido no tipo para compatibilidade, mas não existe no banco
+  user_id: string | null  // ID do usuário correspondente no Supabase Auth
   nome: string
   email: string
   telefone: string | null

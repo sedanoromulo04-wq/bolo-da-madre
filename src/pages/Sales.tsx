@@ -60,6 +60,13 @@ export default function Sales() {
                 subtotal, desconto: 0, taxa_entrega: 0, taxa_plataforma: 0, total: subtotal,
                 forma_pagamento: formaPagamento as any, observacoes: null,
                 data_venda: new Date().toISOString(), data_entrega: null,
+                itens: items.filter(i => i.produto_id).map(i => ({
+                    produto_id: i.produto_id,
+                    quantidade: i.quantidade,
+                    preco_unitario: i.preco,
+                    custo_unitario: 0,
+                    subtotal: i.preco * i.quantidade,
+                })),
             } as any)
             toast.success('Venda criada!')
             setIsOpen(false); setItems([]); setClienteId('')
@@ -177,7 +184,7 @@ export default function Sales() {
                             const statusInfo = STATUS_VENDA[sale.status as keyof typeof STATUS_VENDA]
                             return (
                                 <div key={sale.id} className="flex items-center gap-4 px-5 py-4 hover:bg-muted/50 transition-colors">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-sm font-bold text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-sm font-bold text-rose-800 dark:bg-rose-900/30 dark:text-rose-300">
                                         {(sale.clientes?.nome || 'C')[0].toUpperCase()}
                                     </div>
                                     <div className="flex-1 min-w-0">

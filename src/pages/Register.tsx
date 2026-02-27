@@ -31,7 +31,8 @@ export default function Register() {
 
         try {
             // 1. Criar usuário no Supabase Auth com metadados
-            // O trigger no banco (004_auth_trigger.sql) criará o perfil automaticamente
+            // O trigger no banco (004_auth_trigger.sql) criará o perfil automaticamente,
+            // mas faremos uma inserção explícita como garantia/fallback para o telefone.
             const { data: authData, error: authError } = await supabase.auth.signUp({
                 email,
                 password,
@@ -45,8 +46,34 @@ export default function Register() {
             if (authError) throw authError
             if (!authData.user) throw new Error('Erro ao criar usuário')
 
-            toast.success('Conta criada com sucesso! Você já pode fazer login.')
-            navigate('/login')
+            // 2. Garantir que o perfil existe na tabela 'funcionarios' (Fallback/Garantia)
+            // O trigger já deve ter feito isso, mas aqui garantimos o campo 'telefone'
+            // e evitamos problemas se o trigger falhar.
+            const { error: profileError } = await supabase
+                .from('funcionarios')
+                .upsert({
+                    user_id: authData.user.id,
+                    nome: name,
+                    email: email,
+                    telefone: phone,
+                    papel: 'admin', // Primeiro usuário costuma ser admin
+                    salario: null,
+                    ativo: true
+                }, { onConflict: 'email' })
+
+            if (profileError) {
+                console.warn('Erro ao criar perfil detalhado, mas a conta foi criada:', profileError)
+            }
+
+            if (authData.session) {
+                // Email confirmation desativado — usuário já está logado
+                toast.success('Conta criada com sucesso! Bem-vindo!')
+                navigate('/')
+            } else {
+                // Email confirmation ativado — precisa confirmar o e-mail
+                toast.success('Conta criada! Verifique seu e-mail para confirmar o cadastro antes de fazer login.')
+                navigate('/login')
+            }
         } catch (err) {
             toast.error(err instanceof Error ? err.message : 'Erro ao cadastrar')
         } finally {
@@ -59,42 +86,42 @@ export default function Register() {
             {/* Left Hero Panel */}
             <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
                 {/* Gradient Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-900 via-amber-800 to-stone-900" />
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-blue-950 to-indigo-950" />
 
-                {/* Decorative Pattern */}
+                {/* Decorative Pattern - Tech Grid Like */}
                 <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-20 left-16 w-36 h-36 rounded-full border-2 border-white/20" />
-                    <div className="absolute top-48 right-12 w-52 h-52 rounded-full border-2 border-white/10" />
-                    <div className="absolute bottom-32 left-1/3 w-28 h-28 rounded-full border-2 border-white/15" />
-                    <div className="absolute bottom-16 right-20 w-44 h-44 rounded-full border-2 border-white/10" />
+                    <div className="absolute top-20 left-16 w-36 h-36 border border-white/20" />
+                    <div className="absolute top-48 right-12 w-52 h-52 border border-white/10" />
+                    <div className="absolute bottom-32 left-1/3 w-28 h-28 border border-white/15" />
+                    <div className="absolute bottom-16 right-20 w-44 h-44 border border-white/10" />
                 </div>
 
                 {/* Content */}
                 <div className="relative z-10 flex flex-col items-center justify-center w-full px-12">
-                    <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 shadow-2xl">
-                        <CakeSlice className="h-12 w-12 text-amber-200" />
+                    <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-xl bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl">
+                        <CakeSlice className="h-12 w-12 text-blue-400" />
                     </div>
-                    <h1 className="text-5xl font-bold text-white tracking-tight mb-3">
+                    <h1 className="text-5xl font-bold text-white tracking-tighter mb-3 uppercase">
                         Bolo da Madre
                     </h1>
-                    <p className="text-xl text-amber-200/80 font-light mb-8">
-                        Crie sua conta
+                    <p className="text-lg text-blue-200/60 font-medium mb-8 uppercase tracking-widest">
+                        Sistema de Gestão
                     </p>
-                    <div className="w-16 h-0.5 bg-amber-400/40 rounded-full mb-8" />
+                    <div className="w-12 h-1 bg-blue-500 rounded-full mb-8" />
                     <div className="space-y-4 text-center max-w-sm">
                         {[
-                            'Comece a gerenciar sua confeitaria',
-                            'Setup rápido em menos de 2 minutos',
-                            'Acesso completo a todos os módulos',
+                            'Gestão de estoque automatizada',
+                            'Insights com inteligência artificial',
+                            'Painel financeiro em tempo real',
                         ].map((text) => (
-                            <div key={text} className="flex items-center gap-3 text-amber-100/70">
-                                <Sparkles className="h-5 w-5 text-amber-300 shrink-0" />
-                                <span className="text-sm">{text}</span>
+                            <div key={text} className="flex items-center gap-3 text-white/50">
+                                <Sparkles className="h-5 w-5 text-blue-400 shrink-0" />
+                                <span className="text-xs uppercase tracking-wider">{text}</span>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-stone-900/50 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-zinc-950 to-transparent" />
             </div>
 
             {/* Right Form Panel */}

@@ -17,12 +17,13 @@ export function useDashboardKpis(month: number, year: number) {
       const prevEndDate = new Date(prevYear, prevMonth, 0, 23, 59, 59).toISOString()
 
       // 1. Receita do mês atual
-      const { data: salesCurrent } = await supabase
+      const { data: salesCurrentRaw } = await supabase
         .from('vendas')
         .select('total, canal, itens_venda(produto_id, produtos(nome))')
         .eq('status', 'confirmada')
         .gte('data_venda', startDate)
         .lte('data_venda', endDate)
+      const salesCurrent = salesCurrentRaw as any[] | null
 
       // 2. Receita do mês anterior
       const { data: salesPrev } = await supabase
@@ -32,12 +33,14 @@ export function useDashboardKpis(month: number, year: number) {
         .gte('data_venda', prevStartDate)
         .lte('data_venda', prevEndDate)
 
-      // 3. Itens com estoque baixo
-      const { count: inventoryCount } = await supabase
+      // 3. Itens com estoque baixo (comparação entre colunas feita no client-side)
+      const { data: ingredientesData } = await supabase
         .from('ingredientes')
-        .select('*', { count: 'exact', head: true })
+        .select('estoque_atual, estoque_minimo')
         .eq('ativo', true)
-        .filter('estoque_atual', 'lt', 'estoque_minimo')
+      const inventoryCount = (ingredientesData || []).filter(
+        i => Number(i.estoque_atual) < Number(i.estoque_minimo)
+      ).length
 
       const receitaMes = (salesCurrent ?? []).reduce((sum, s) => sum + Number(s.total), 0)
       const receitaMesAnterior = (salesPrev ?? []).reduce((sum, s) => sum + Number(s.total), 0)

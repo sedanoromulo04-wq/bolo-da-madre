@@ -60,8 +60,9 @@ export function useSendMessage() {
         .from('ai_mensagens')
         .insert({
           conversa_id: conversaId,
-          role: 'user',
-          content
+          role: 'user' as const,
+          content,
+          metadata: null
         })
         .select()
         .single()

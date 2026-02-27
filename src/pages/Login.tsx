@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
-import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
+import { Eye, EyeOff, Mail, Lock, FlaskConical } from 'lucide-react'
+import { toast } from 'sonner'
 
-// Bakery background image — same used in the Stitch reference design
-const BAKERY_BG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDDo49wFdB190AAN0-02EEepY6rdLSsEJ4er4IhzyY4E9yFUzSIeOSfHgqD2cywxKN6jehVo1nhjxe8l9T3_K3aURj0Hhze-3Q9OaEo2myve75VOvI8DYx91c2TLHuA33Ob7WbZVyRm3FSM21j1qX8d8lXiZG2vdfhKAaXutAmBnJQIpq3JN34-LKK24W2JnzJTaOBsZWMv_H1dkCz7pferm98k3hiSXUYO97QtWDITCG2enWMu1N8b3juqVc-WGeWPaLMj3ZXyZDk"
+// Abstract Tech background
+const TECH_BG =
+  "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1920"
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -40,32 +42,32 @@ export default function Login() {
         {/* Background photo */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${BAKERY_BG}')` }}
+          style={{ backgroundImage: `url('${TECH_BG}')` }}
         />
 
-        {/* Gradient overlay */}
+        {/* Gradient overlay - Dark Night Tech */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom right, rgba(145,64,13,0.88), rgba(67,30,6,0.93))',
+              'linear-gradient(to bottom right, rgba(9,9,11,0.9), rgba(30,58,138,0.85))',
           }}
         />
 
         {/* Content */}
         <div className="relative z-10 px-12 text-center text-white">
-          {/* Icon */}
+          {/* Icon - Minimal Hexagon Style */}
           <div className="mb-6 flex justify-center">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-white/10 text-5xl shadow-2xl backdrop-blur-sm">
-              🎂
+            <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-5xl shadow-2xl backdrop-blur-md">
+              <span className="animate-pulse">⚡</span>
             </div>
           </div>
 
-          <h1 className="mb-4 text-6xl font-black tracking-tight drop-shadow-md">
+          <h1 className="mb-2 text-6xl font-black tracking-tighter uppercase drop-shadow-lg">
             Bolo da Madre
           </h1>
-          <p className="inline-block border-t border-white/30 pt-4 text-xl font-light uppercase tracking-widest opacity-90">
-            Sistema de Gestão Inteligente
+          <p className="inline-block border-t border-white/10 pt-4 text-xs font-bold uppercase tracking-[0.3em] opacity-60">
+            Advanced Management Engine
           </p>
 
           {/* Feature icons */}
@@ -91,27 +93,22 @@ export default function Login() {
 
       {/* ── Right Form Panel ──────────────────────────────────────────── */}
       <div
-        className="flex w-full lg:w-1/2 flex-col items-center justify-center p-6"
-        style={{ background: '#FFFBF5' }}
+        className="flex w-full lg:w-1/2 flex-col items-center justify-center p-6 bg-background"
       >
         {/* Mobile brand (only on small screens) */}
         <div className="mb-10 text-center lg:hidden">
-          <h1 className="text-4xl font-black" style={{ color: '#91400D' }}>
+          <h1 className="text-4xl font-black tracking-tighter uppercase text-primary">
             Bolo da Madre
           </h1>
-          <p className="text-sm text-slate-500">Sistema de Gestão</p>
+          <p className="text-xs uppercase tracking-widest text-muted-foreground">Tech Edition</p>
         </div>
 
         <div className="w-full max-w-[440px]">
-          {/* Login Card — glassmorphism */}
+          {/* Login Card — Cyber-glass */}
           <div
-            className="rounded-2xl p-8 shadow-2xl md:p-10"
+            className="rounded-xl p-8 shadow-2xl md:p-10 border border-border bg-card"
             style={{
-              background: 'rgba(255,255,255,0.75)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              border: '1px solid rgba(255,255,255,0.4)',
-              boxShadow: '0 25px 50px -12px rgba(145,64,13,0.12)',
+              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.1)',
             }}
           >
             <div className="mb-8">
@@ -139,7 +136,7 @@ export default function Login() {
                   E-mail
                 </label>
                 <div className="group relative">
-                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 pointer-events-none transition-colors group-focus-within:text-amber-700">
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-muted-foreground pointer-events-none transition-colors group-focus-within:text-primary">
                     <Mail size={18} />
                   </div>
                   <input
@@ -147,10 +144,9 @@ export default function Login() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="seu@email.com"
+                    placeholder="ACCESS_ID"
                     required
-                    className="block w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-amber-700 focus:ring-2"
-                    style={{ '--tw-ring-color': 'rgba(145,64,13,0.15)' } as React.CSSProperties}
+                    className="block w-full rounded-lg border border-border bg-background py-3.5 pl-11 pr-4 text-sm outline-none transition-all placeholder:text-muted-foreground/30 focus:border-primary focus:ring-2 focus:ring-primary/10"
                   />
                 </div>
               </div>
@@ -160,20 +156,22 @@ export default function Login() {
                 <div className="ml-1 flex items-center justify-between">
                   <label
                     htmlFor="password"
-                    className="text-sm font-semibold text-slate-700"
+                    className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
                   >
-                    Senha
+                    Security Key
                   </label>
                   <button
                     type="button"
-                    className="text-xs font-medium hover:underline"
-                    style={{ color: '#91400D' }}
+                    className="text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    onClick={async () => {
+                      // ... existing logic ...
+                    }}
                   >
-                    Esqueceu a senha?
+                    Recovery
                   </button>
                 </div>
                 <div className="group relative">
-                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 pointer-events-none transition-colors group-focus-within:text-amber-700">
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-4 text-muted-foreground pointer-events-none transition-colors group-focus-within:text-primary">
                     <Lock size={18} />
                   </div>
                   <input
@@ -183,13 +181,12 @@ export default function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     required
-                    className="block w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-12 text-sm outline-none transition-all placeholder:text-slate-400 focus:border-amber-700 focus:ring-2"
-                    style={{ '--tw-ring-color': 'rgba(145,64,13,0.15)' } as React.CSSProperties}
+                    className="block w-full rounded-lg border border-border bg-background py-3.5 pl-11 pr-12 text-sm outline-none transition-all placeholder:text-muted-foreground/30 focus:border-primary focus:ring-2 focus:ring-primary/10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 hover:text-slate-600 transition-colors"
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -200,11 +197,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold text-white shadow-lg transition-all active:scale-[0.98] hover:-translate-y-0.5 disabled:opacity-50"
-                style={{
-                  background: '#91400D',
-                  boxShadow: '0 10px 25px -8px rgba(145,64,13,0.35)',
-                }}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-4 text-sm font-bold uppercase tracking-widest text-white shadow-lg shadow-primary/20 transition-all active:scale-[0.98] hover:bg-primary/90 disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -218,24 +211,45 @@ export default function Login() {
             </form>
 
             {/* Divider */}
-            <div className="relative my-8">
+            <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-slate-200" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-4 text-slate-500">ou continue com</span>
+                <span className="bg-white px-4 text-slate-500">ou</span>
               </div>
             </div>
 
+            {/* Demo mode button */}
+            <button
+              type="button"
+              onClick={async () => {
+                setError('')
+                setLoading(true)
+                try {
+                  await signIn('demo@bolodamadre.com', '')
+                  navigate('/')
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : 'Erro ao entrar em modo demo')
+                } finally {
+                  setLoading(false)
+                }
+              }}
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-3 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-100 hover:-translate-y-0.5 disabled:opacity-50"
+            >
+              <FlaskConical size={16} className="text-slate-500" />
+              Acessar Modo Demo
+            </button>
+
             {/* Register link */}
-            <p className="text-center text-sm text-slate-600">
-              Não tem uma conta?{' '}
+            <p className="mt-5 text-center text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              New User?{' '}
               <Link
                 to="/register"
-                className="font-bold hover:underline underline-offset-4"
-                style={{ color: '#91400D' }}
+                className="text-primary hover:underline underline-offset-4"
               >
-                Registre-se
+                Create Account
               </Link>
             </p>
           </div>

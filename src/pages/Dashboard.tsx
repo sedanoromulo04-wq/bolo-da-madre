@@ -44,15 +44,16 @@ function KpiCard({ title, value, icon: Icon, trend, trendLabel, iconBg, iconColo
   const isPositive = trend !== undefined && trend >= 0
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div className="flex items-start justify-between">
+    <div className="rounded-2xl border border-border/50 bg-card p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 relative overflow-hidden group">
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/[0.02] dark:to-white/[0.02] pointer-events-none" />
+      <div className="flex items-start justify-between relative z-10">
         <div className="flex-1">
           <p className="text-xs font-medium text-muted-foreground">{title}</p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">{value}</p>
           {trend !== undefined && (
             <div className={cn(
-              'mt-2 inline-flex items-center gap-1 text-xs font-medium',
-              isPositive ? 'text-green-600' : 'text-red-600'
+              'mt-2 inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full',
+              isPositive ? 'text-green-600 bg-green-500/10' : 'text-red-600 bg-red-500/10'
             )}>
               {isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
               {isPositive ? '+' : ''}{trend.toFixed(1)}% {trendLabel}
@@ -60,10 +61,12 @@ function KpiCard({ title, value, icon: Icon, trend, trendLabel, iconBg, iconColo
           )}
         </div>
         <div
-          className="flex h-12 w-12 items-center justify-center rounded-2xl"
-          style={{ background: iconBg }}
+          className={cn(
+            "flex h-12 w-12 items-center justify-center rounded-2xl transition-transform group-hover:scale-105",
+            iconBg, iconColor
+          )}
         >
-          <Icon className="h-6 w-6" style={{ color: iconColor }} />
+          <Icon className="h-6 w-6" />
         </div>
       </div>
     </div>
@@ -83,28 +86,28 @@ interface InsightCardProps {
 function InsightCard({ type, title, description, action }: InsightCardProps) {
   const styles = {
     positive: {
-      bg: 'bg-green-50 dark:bg-green-950/20',
-      border: 'border-green-200 dark:border-green-900/30',
-      icon: <TrendingUp size={16} className="text-green-600" />,
+      bg: 'bg-green-50/50 dark:bg-green-500/10',
+      border: 'border-green-200/50 dark:border-green-500/20',
+      icon: <TrendingUp size={16} className="text-green-600 dark:text-green-400" />,
       titleColor: 'text-green-800 dark:text-green-300',
     },
     warning: {
-      bg: 'bg-amber-50 dark:bg-amber-950/20',
-      border: 'border-amber-200 dark:border-amber-900/30',
-      icon: <AlertTriangle size={16} className="text-amber-600" />,
-      titleColor: 'text-amber-800 dark:text-amber-300',
+      bg: 'bg-rose-50/50 dark:bg-rose-500/10',
+      border: 'border-rose-200/50 dark:border-rose-500/20',
+      icon: <AlertTriangle size={16} className="text-rose-600 dark:text-rose-400" />,
+      titleColor: 'text-rose-800 dark:text-rose-300',
     },
     opportunity: {
-      bg: 'bg-blue-50 dark:bg-blue-950/20',
-      border: 'border-blue-200 dark:border-blue-900/30',
-      icon: <Sparkles size={16} className="text-blue-600" />,
+      bg: 'bg-blue-50/50 dark:bg-blue-500/10',
+      border: 'border-blue-200/50 dark:border-blue-500/20',
+      icon: <Sparkles size={16} className="text-blue-600 dark:text-blue-400" />,
       titleColor: 'text-blue-800 dark:text-blue-300',
     },
   }
   const s = styles[type]
 
   return (
-    <div className={cn('rounded-xl border p-4', s.border, s.bg)}>
+    <div className={cn('rounded-xl border p-4 transition-all hover:shadow-sm', s.border, s.bg)}>
       <div className="flex items-start gap-3">
         <div className="mt-0.5 shrink-0">{s.icon}</div>
         <div>
@@ -200,29 +203,29 @@ export default function Dashboard() {
             icon={DollarSign}
             trend={receitaTrend}
             trendLabel="vs. mês ant."
-            iconBg="#FEF3C7"
-            iconColor="#92400E"
+            iconBg="bg-blue-100 dark:bg-blue-500/20"
+            iconColor="text-blue-700 dark:text-blue-400"
           />
           <KpiCard
             title="Vendas"
             value={`${formatNumber(kpis.quantidadeVendas)} pedidos`}
             icon={ShoppingCart}
-            iconBg="#DBEAFE"
-            iconColor="#1D4ED8"
+            iconBg="bg-blue-100 dark:bg-blue-500/20"
+            iconColor="text-blue-700 dark:text-blue-400"
           />
           <KpiCard
             title="Ticket Médio"
             value={formatCurrency(kpis.ticketMedio)}
             icon={Receipt}
-            iconBg="#DCFCE7"
-            iconColor="#15803D"
+            iconBg="bg-emerald-100 dark:bg-emerald-500/20"
+            iconColor="text-emerald-700 dark:text-emerald-400"
           />
           <KpiCard
             title="Estoque Baixo"
             value={`${kpis.itensEstoqueBaixo} ${kpis.itensEstoqueBaixo === 1 ? 'item' : 'itens'}`}
             icon={AlertTriangle}
-            iconBg={kpis.itensEstoqueBaixo > 0 ? '#FEE2E2' : '#DCFCE7'}
-            iconColor={kpis.itensEstoqueBaixo > 0 ? '#DC2626' : '#15803D'}
+            iconBg={kpis.itensEstoqueBaixo > 0 ? "bg-red-100 dark:bg-red-500/20" : "bg-emerald-100 dark:bg-emerald-500/20"}
+            iconColor={kpis.itensEstoqueBaixo > 0 ? "text-red-700 dark:text-red-400" : "text-emerald-700 dark:text-emerald-400"}
           />
         </div>
       ) : (
@@ -234,9 +237,12 @@ export default function Dashboard() {
       )}
 
       {/* AI Insights Section */}
-      <div className="rounded-2xl border bg-card p-6 shadow-sm">
-        <div className="mb-4 flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-amber-500" />
+      <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <Sparkles className="h-4 w-4" />
+          </div>
           <h2 className="text-lg font-semibold text-foreground">Insights da IA</h2>
         </div>
         {insightsLoading ? (
@@ -275,56 +281,62 @@ export default function Dashboard() {
       {/* Main content grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Chart - 2 cols */}
-        <div className="lg:col-span-2 rounded-2xl border bg-card p-6 shadow-sm">
-          <div className="mb-4 flex items-center justify-between">
+        <div className="lg:col-span-2 rounded-2xl border border-border/50 bg-card p-6 shadow-sm relative overflow-hidden">
+          <div className="mb-4 flex items-center justify-between relative z-10">
             <div>
               <h2 className="text-base font-semibold text-foreground">Receita Recente</h2>
               <p className="text-xs text-muted-foreground mt-0.5">Receita por dia (últimas vendas)</p>
             </div>
           </div>
           {chartData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={240}>
-              <AreaChart data={chartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="gradAmber" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#B45309" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#B45309" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-                <XAxis
-                  dataKey="dia"
-                  tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => `R$${(v / 1000).toFixed(0)}k`}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: '12px',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-                    fontSize: '12px',
-                  }}
-                  formatter={(v: number | undefined) => [formatCurrency(v ?? 0), 'Receita']}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="vendas"
-                  stroke="#B45309"
-                  strokeWidth={2.5}
-                  fill="url(#gradAmber)"
-                  dot={false}
-                  activeDot={{ r: 5, fill: '#B45309', stroke: '#fff', strokeWidth: 2 }}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+            <div className="relative z-10">
+              <ResponsiveContainer width="100%" height={240}>
+                <AreaChart data={chartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="gradPrimary" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
+                  <XAxis
+                    dataKey="dia"
+                    tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
+                    axisLine={false}
+                    tickLine={false}
+                    tickMargin={12}
+                  />
+                  <YAxis
+                    tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }}
+                    axisLine={false}
+                    tickLine={false}
+                    tickMargin={12}
+                    tickFormatter={(v) => `R$${(v / 1000).toFixed(0)}k`}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: 'var(--color-card)',
+                      border: '1px solid var(--color-border)',
+                      borderRadius: '12px',
+                      boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
+                      fontSize: '12px',
+                      color: 'var(--color-foreground)'
+                    }}
+                    itemStyle={{ color: 'var(--color-foreground)' }}
+                    formatter={(v: number | undefined) => [formatCurrency(v ?? 0), 'Receita']}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="vendas"
+                    stroke="var(--color-primary)"
+                    strokeWidth={3}
+                    fill="url(#gradPrimary)"
+                    dot={false}
+                    activeDot={{ r: 6, fill: 'var(--color-primary)', stroke: 'var(--color-card)', strokeWidth: 2 }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
           ) : (
             <div className="flex h-60 items-center justify-center">
               <div className="text-center">
@@ -336,8 +348,8 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Sales — Stitch style: card list */}
-        <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between border-b px-5 py-4">
+        <div className="rounded-2xl border border-border/50 bg-card shadow-sm overflow-hidden flex flex-col">
+          <div className="flex items-center justify-between border-b border-border/50 px-5 py-4 bg-muted/20">
             <h3 className="text-base font-semibold text-foreground">Vendas Recentes</h3>
             <Link
               to="/vendas"

@@ -14,7 +14,7 @@ const selectCls = 'h-10 w-full rounded-xl border bg-background px-3 text-sm text
 const tipoBadge: Record<string, string> = {
     entrada: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400',
     saida: 'bg-red-100 text-red-600 dark:bg-red-900/20 dark:text-red-400',
-    ajuste: 'bg-amber-100 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400',
+    ajuste: 'bg-rose-100 text-rose-700 dark:bg-rose-900/20 dark:text-rose-400',
     producao: 'bg-blue-100 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400',
 }
 
@@ -50,7 +50,7 @@ export default function Stock() {
     const tipoIcon: Record<string, React.ReactNode> = {
         entrada: <ArrowDown size={13} className="text-emerald-600" />,
         saida: <ArrowUp size={13} className="text-red-500" />,
-        ajuste: <RefreshCw size={13} className="text-amber-600" />,
+        ajuste: <RefreshCw size={13} className="text-rose-600" />,
         producao: <Package size={13} className="text-blue-600" />,
     }
 
@@ -138,7 +138,7 @@ export default function Stock() {
                                 {(['entrada', 'saida', 'ajuste'] as const).map(t => (
                                     <button key={t} type="button" onClick={() => setType(t)}
                                         className={cn('rounded-lg py-2 text-xs font-semibold capitalize transition-all',
-                                            type === t ? (t === 'entrada' ? 'bg-emerald-500 text-white' : t === 'saida' ? 'bg-red-500 text-white' : 'bg-amber-500 text-white') + ' shadow' : 'text-muted-foreground hover:text-foreground')}>
+                                            type === t ? (t === 'entrada' ? 'bg-emerald-500 text-white' : t === 'saida' ? 'bg-red-500 text-white' : 'bg-rose-500 text-white') + ' shadow' : 'text-muted-foreground hover:text-foreground')}>
                                         {t === 'entrada' ? '↓ Entrada' : t === 'saida' ? '↑ Saída' : '⟳ Ajuste'}
                                     </button>
                                 ))}

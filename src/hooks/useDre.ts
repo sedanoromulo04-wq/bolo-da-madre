@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import type { DreData } from '@/types'
+import type { DreData, LancamentoFinanceiro } from '@/types'
 
 export function useDre(startDate: string, endDate: string) {
   return useQuery({
@@ -16,7 +16,7 @@ export function useDre(startDate: string, endDate: string) {
 
       if (error) throw error
 
-      const transactions = data || []
+      const transactions = (data || []) as LancamentoFinanceiro[]
 
       // Agregação dos valores para o DRE
       const result: DreData = {

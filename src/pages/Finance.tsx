@@ -55,9 +55,9 @@ export default function Finance() {
     }
 
     const kpiCards = [
-        { label: 'Total de Receitas', value: summary.receitas, icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200 dark:border-emerald-800', positive: true },
-        { label: 'Total de Despesas', value: summary.despesas, icon: TrendingDown, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20', border: 'border-red-200 dark:border-red-800', positive: false },
-        { label: 'Saldo em Caixa', value: summary.saldo, icon: DollarSign, color: summary.saldo >= 0 ? 'text-primary' : 'text-red-500', bg: 'bg-primary/5', border: 'border-primary/20', positive: summary.saldo >= 0 },
+        { label: 'Total de Receitas', value: summary.receitas, icon: TrendingUp, color: 'text-emerald-500', bg: 'bg-emerald-500/5', border: 'border-emerald-500/20', positive: true },
+        { label: 'Total de Despesas', value: summary.despesas, icon: TrendingDown, color: 'text-rose-500', bg: 'bg-rose-500/5', border: 'border-rose-500/20', positive: false },
+        { label: 'Saldo em Caixa', value: summary.saldo, icon: DollarSign, color: summary.saldo >= 0 ? 'text-primary' : 'text-rose-500', bg: 'bg-primary/5', border: 'border-primary/20', positive: summary.saldo >= 0 },
     ]
 
     return (
@@ -135,7 +135,7 @@ export default function Finance() {
                                         <td className="text-muted-foreground text-xs">{CATEGORIAS_FINANCEIRAS[item.categoria as keyof typeof CATEGORIAS_FINANCEIRAS] || item.categoria}</td>
                                         <td className="text-muted-foreground text-xs whitespace-nowrap">{formatDate(item.data_lancamento)}</td>
                                         <td>
-                                            <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium', item.pago ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400')}>
+                                            <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium', item.pago ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/20 dark:text-rose-400')}>
                                                 {item.pago ? <><CheckCircle size={10} />Pago</> : <><Clock size={10} />Pendente</>}
                                             </span>
                                         </td>

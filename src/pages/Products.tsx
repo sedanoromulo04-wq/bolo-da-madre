@@ -73,7 +73,7 @@ export default function Products() {
                 className="group cursor-pointer rounded-2xl border bg-card shadow-sm transition-all hover:shadow-lg hover:-translate-y-1 hover:border-primary/30 overflow-hidden"
               >
                 {/* Photo */}
-                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20">
+                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-rose-50 to-orange-50 dark:from-rose-950/20 dark:to-orange-950/20">
                   {product.foto_url ? (
                     <img
                       src={product.foto_url}
@@ -81,7 +81,7 @@ export default function Products() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <CakeSlice className="h-16 w-16 text-amber-300/60" />
+                    <CakeSlice className="h-16 w-16 text-rose-300/60" />
                   )}
                 </div>
 
@@ -102,7 +102,7 @@ export default function Products() {
                       {formatCurrency(product.preco)}
                     </span>
                     {product.categorias && (
-                      <span className="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                      <span className="inline-flex rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-medium text-rose-800 dark:bg-rose-900/30 dark:text-rose-300">
                         {product.categorias.nome}
                       </span>
                     )}

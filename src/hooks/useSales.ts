@@ -52,7 +52,7 @@ export function useCreateSale() {
     mutationFn: async (sale: Omit<Venda, 'id' | 'numero_venda' | 'created_at' | 'updated_at'> & { itens: any[] }) => {
       // Nota: No Supabase, idealmente usaríamos uma function (RPC) para garantir atomicidade
       // mas aqui faremos o insert da venda. O trigger trg_deduzir_estoque cuida do estoque.
-      const { data, error } = await supabase
+      const { data: vendaData, error } = await supabase
         .from('vendas')
         .insert({
           cliente_id: sale.cliente_id,
@@ -65,12 +65,15 @@ export function useCreateSale() {
           total: sale.total,
           forma_pagamento: sale.forma_pagamento,
           observacoes: sale.observacoes,
-          status: sale.status || 'pendente'
+          status: sale.status || 'pendente',
+          data_venda: sale.data_venda || new Date().toISOString(),
+          data_entrega: sale.data_entrega ?? null
         })
         .select()
         .single()
 
       if (error) throw error
+      const data = vendaData as Venda
 
       if (sale.itens && sale.itens.length > 0) {
         const itens = sale.itens.map(item => ({

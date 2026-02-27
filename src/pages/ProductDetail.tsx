@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Save, Trash2, Plus } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 import { useProduct, useCreateProduct, useUpdateProduct } from '@/hooks/useProducts'
 import { useCategories } from '@/hooks/useCategories'
 import { useRecipesByProduct, useCreateRecipeItem, useDeleteRecipeItem } from '@/hooks/useRecipes'
@@ -15,17 +16,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { toast } from 'sonner'
-import type { Categoria } from '@/types'
-
-// ---------------------------------------------------------------------------
-// Mock Data
-// ---------------------------------------------------------------------------
-
-const MOCK_CATEGORIES: Categoria[] = [
-  { id: '1', nome: 'Bolos', descricao: 'Bolos tradicionais e especiais', ativo: true, created_at: '', updated_at: '' },
-  { id: '2', nome: 'Cupcakes', descricao: 'Cupcakes variados', ativo: true, created_at: '', updated_at: '' },
-  { id: '3', nome: 'Tortas', descricao: 'Tortas doces e salgadas', ativo: true, created_at: '', updated_at: '' },
-]
 
 // ---------------------------------------------------------------------------
 // Component
@@ -56,7 +46,7 @@ export default function ProductDetail() {
   const addIngredient = useCreateRecipeItem()
   const removeIngredient = useDeleteRecipeItem()
 
-  const categories = categoriesData ?? MOCK_CATEGORIES
+  const categories = categoriesData ?? []
   const recipe = recipeData ?? []
   const ingredients = ingredientsData ?? []
 
@@ -222,8 +212,20 @@ export default function ProductDetail() {
             <Label className="mb-2 block">Foto do Produto</Label>
             <ImageUpload
               value={form.foto_url}
-              onChange={() => {
-                // In production, upload to storage and set URL
+              onChange={async (file: File) => {
+                const ext = file.name.split('.').pop()
+                const path = `produtos/${Date.now()}.${ext}`
+                const { data: uploadData, error: uploadError } = await supabase.storage
+                  .from('produto-fotos')
+                  .upload(path, file, { contentType: file.type, upsert: true })
+                if (uploadError) {
+                  toast.error('Erro ao enviar imagem. Verifique se o bucket "produto-fotos" existe no Supabase.')
+                  return
+                }
+                const { data: { publicUrl } } = supabase.storage
+                  .from('produto-fotos')
+                  .getPublicUrl(uploadData.path)
+                setForm(f => ({ ...f, foto_url: publicUrl }))
               }}
             />
           </div>

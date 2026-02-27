@@ -87,10 +87,10 @@ export default function Ingredients() {
                     {ingredients.map(ing => {
                         const isLow = (ing.estoque_atual || 0) < (ing.estoque_minimo || 0)
                         return (
-                            <div key={ing.id} className={cn('card-hover group rounded-2xl border bg-card p-5 shadow-sm', isLow && 'border-amber-500/50')}>
+                            <div key={ing.id} className={cn('card-hover group rounded-2xl border bg-card p-5 shadow-sm', isLow && 'border-rose-500/50')}>
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex items-center gap-2">
-                                        <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', isLow ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400' : 'bg-primary/10 text-primary')}>
+                                        <div className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', isLow ? 'bg-rose-100 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400' : 'bg-primary/10 text-primary')}>
                                             <Package size={16} />
                                         </div>
                                         <div>
@@ -110,12 +110,12 @@ export default function Ingredients() {
                                     </div>
                                     <div className="flex justify-between text-xs">
                                         <span className="text-muted-foreground">Estoque</span>
-                                        <span className={cn('font-semibold', isLow ? 'text-amber-600' : 'text-emerald-600')}>
+                                        <span className={cn('font-semibold', isLow ? 'text-rose-600' : 'text-emerald-600')}>
                                             {ing.estoque_atual} {ing.unidade}
                                         </span>
                                     </div>
                                     {isLow && (
-                                        <div className="flex items-center gap-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 px-2 py-1.5 text-xs text-amber-700 dark:text-amber-400">
+                                        <div className="flex items-center gap-1 rounded-lg bg-rose-50 dark:bg-rose-900/20 px-2 py-1.5 text-xs text-rose-700 dark:text-rose-400">
                                             <AlertTriangle size={10} /> Abaixo do mínimo ({ing.estoque_minimo} {ing.unidade})
                                         </div>
                                     )}
